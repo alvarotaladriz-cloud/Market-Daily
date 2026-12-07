@@ -1,0 +1,563 @@
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Report — LatAm Macro</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --panel-2: #fbfbfc; --ink: #14181f;
+    --ink-soft: #4a5464; --ink-faint: #8a94a6; --line: #e4e7ec; --line-strong: #d3d8e0;
+    --accent: #b7791f; --accent-soft: #f3e6c9; --up: #0f8a54; --up-bg: rgba(15,138,84,0.10);
+    --down: #cf3b53; --down-bg: rgba(207,59,83,0.10); --flat: #8a94a6;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0d12; --panel: #11161d; --panel-2: #0d1218; --ink: #e8ecf2;
+      --ink-soft: #a3adbd; --ink-faint: #6b7688; --line: #1e2630; --line-strong: #2a3440;
+      --accent: #e0a94a; --accent-soft: #2a2313; --up: #35c88a; --up-bg: rgba(53,200,138,0.12);
+      --down: #f36d84; --down-bg: rgba(243,109,132,0.12); --flat: #6b7688;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6f8; --panel: #ffffff; --panel-2: #fbfbfc; --ink: #14181f;
+    --ink-soft: #4a5464; --ink-faint: #8a94a6; --line: #e4e7ec; --line-strong: #d3d8e0;
+    --accent: #b7791f; --accent-soft: #f3e6c9; --up: #0f8a54; --up-bg: rgba(15,138,84,0.10);
+    --down: #cf3b53; --down-bg: rgba(207,59,83,0.10); --flat: #8a94a6;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0d12; --panel: #11161d; --panel-2: #0d1218; --ink: #e8ecf2;
+    --ink-soft: #a3adbd; --ink-faint: #6b7688; --line: #1e2630; --line-strong: #2a3440;
+    --accent: #e0a94a; --accent-soft: #2a2313; --up: #35c88a; --up-bg: rgba(53,200,138,0.12);
+    --down: #f36d84; --down-bg: rgba(243,109,132,0.12); --flat: #6b7688;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+         line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  .masthead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+              gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .brand .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+                    text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .brand h1 { margin: 4px 0 0; font-size: clamp(26px, 4vw, 38px); font-weight: 800;
+              letter-spacing: -0.02em; text-wrap: balance; }
+  .brand .sub { margin-top: 6px; color: var(--ink-soft); font-size: 14px; }
+  .brand .sub b { color: var(--ink); font-weight: 600; }
+  .status { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 5px 10px;
+          border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft);
+          display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--flat); }
+  .pill.open .dot { background: var(--up); box-shadow: 0 0 0 3px var(--up-bg); }
+  .pill.closed .dot { background: var(--ink-faint); }
+  .pill.pre .dot { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  section { margin-top: 34px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .sec-num { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; }
+  .sec-head h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .snap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .snap-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .bias { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 6px 12px; border-radius: 8px; text-transform: uppercase; }
+  .bias.on { color: var(--up); background: var(--up-bg); }
+  .bias.off { color: var(--down); background: var(--down-bg); }
+  .bias.neutral { color: var(--ink-soft); background: var(--panel-2); }
+  .demo-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-faint);
+              border: 1px dashed var(--line-strong); padding: 4px 9px; border-radius: 6px; }
+  .bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .bullets li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; font-size: 14.5px; color: var(--ink-soft); }
+  .bullets li::before { content: ""; width: 6px; height: 6px; margin-top: 7px; border-radius: 2px; background: var(--accent); }
+  .bullets b { color: var(--ink); font-weight: 650; }
+  .agenda { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--ink-soft); }
+  .agenda .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); width: 100%; }
+  .agenda .ev { display: inline-flex; gap: 7px; align-items: baseline; }
+  .agenda .ev time { font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+  .kpi .k-name { font-size: 11.5px; color: var(--ink-faint); font-family: var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .kpi .k-val { font-family: var(--mono); font-size: 21px; font-weight: 600; margin-top: 5px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .kpi .k-chg { font-family: var(--mono); font-size: 12.5px; margin-top: 3px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card > h3 { margin: 0; padding: 12px 15px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; text-align: right; padding: 8px 15px; border-bottom: 1px solid var(--line); }
+  thead th:first-child { text-align: left; }
+  tbody td { padding: 9px 15px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td:first-child { text-align: left; font-family: var(--sans); color: var(--ink); font-weight: 550; }
+  tbody tr:hover td { background: var(--panel-2); }
+  .num { color: var(--ink); }
+  .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--flat); }
+  td.sparkcell { padding-top: 4px; padding-bottom: 4px; width: 86px; }
+  th.sparkhead { width: 86px; }
+  svg.spark { display: block; margin-left: auto; }
+  svg.spark.up { color: var(--up); } svg.spark.down { color: var(--down); } svg.spark.flat { color: var(--flat); }
+  td.z-ext { font-weight: 800; }
+  .fvm-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 20px 0 10px; }
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .chart-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; }
+  .chart-title { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .linechart { width: 100%; height: auto; display: block; }
+  .ln-obs { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .ln-fair { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-dasharray: 4 3; }
+  .chart-zlabel { font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 7px 0 2px; }
+  .zpanel { width: 100%; height: auto; display: block; }
+  .z-line { fill: none; stroke: var(--accent); stroke-width: 1.1; }
+  .z-fill { fill: var(--accent); opacity: 0.13; }
+  .z-zero { stroke: var(--ink-faint); stroke-width: 0.8; }
+  .z-band { stroke: var(--line-strong); stroke-width: 0.8; stroke-dasharray: 3 3; }
+  .lbl-obs { fill: var(--ink); font-family: var(--mono); font-size: 9px; font-weight: 600; }
+  .lbl-fair { fill: var(--accent); font-family: var(--mono); font-size: 9px; font-weight: 600; }
+  .lbl-z { fill: var(--ink-soft); font-family: var(--mono); font-size: 8.5px; }
+  .lbl-zext { fill: var(--ink); font-family: var(--mono); font-size: 8.5px; font-weight: 700; }
+  .dot-obs { fill: var(--ink); } .dot-fair { fill: var(--accent); } .dot-z { fill: var(--accent); }
+  .dot-zext { fill: var(--down); }
+  .axis-tick { stroke: var(--ink-faint); stroke-width: 0.7; }
+  .axis-lbl { fill: var(--ink-faint); font-family: var(--mono); font-size: 8px; }
+  .fed-chip { font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 8px;
+              background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line-strong); white-space: nowrap; }
+  .earn-list { display: flex; flex-direction: column; gap: 8px; }
+  .earn-item { display: flex; align-items: baseline; gap: 9px; font-size: 13.5px; color: var(--ink-soft); flex-wrap: wrap; }
+  .earn-item b { color: var(--ink); font-weight: 600; }
+  .earn-when { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; text-transform: uppercase;
+               padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line-strong); color: var(--ink-faint); white-space: nowrap; }
+  .earn-when.pre { color: var(--accent); border-color: var(--accent); }
+  .earn-when.post { color: var(--ink-soft); }
+  .earn-note { color: var(--ink-faint); font-size: 12.5px; }
+  .fvm-legend { display: flex; gap: 16px; font-size: 11.5px; color: var(--ink-soft); margin: 4px 0 6px; align-items: center; flex-wrap: wrap; }
+  .fvm-legend .sw { display: inline-block; width: 20px; height: 0; border-top: 2px solid var(--ink); margin-right: 6px; vertical-align: middle; }
+  .fvm-legend .sw.fair { border-top: 2px dashed var(--accent); }
+  .nd { color: var(--ink-faint); font-style: italic; font-family: var(--sans); font-size: 12.5px; }
+  .pending { color: var(--accent); font-family: var(--sans); font-size: 11.5px; }
+  .cal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .cal-grid { grid-template-columns: 1fr; } }
+  .cal-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cal-card > h3 { margin: 0; padding: 12px 15px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+                   color: var(--ink-soft); font-weight: 700; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .cal-ev { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: 10px; align-items: center;
+            padding: 9px 15px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .cal-ev:last-child { border-bottom: none; }
+  .cal-time { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap;
+              font-variant-numeric: tabular-nums; }
+  .imp { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .imp-high { background: var(--down); } .imp-med { background: var(--accent); } .imp-low { background: var(--ink-faint); }
+  .cal-reg { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line-strong); border-radius: 5px;
+             padding: 1px 5px; color: var(--ink-soft); white-space: nowrap; }
+  .cal-name { color: var(--ink); }
+  .cal-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); white-space: nowrap; text-align: right;
+              font-variant-numeric: tabular-nums; }
+  .cal-empty { padding: 14px 15px; color: var(--ink-faint); font-style: italic; font-size: 13px; }
+  .cal-legend { margin-top: 10px; display: flex; gap: 14px; font-size: 11px; color: var(--ink-faint); font-family: var(--mono); }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .eod { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .eod .c { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; }
+  .eod .c h4 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .eod .c h4 .tk { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); border: 1px solid var(--line-strong); border-radius: 5px; padding: 2px 6px; }
+  .eod .row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; color: var(--ink-soft); }
+  .eod .row b { font-family: var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .eod .note { margin-top: 6px; font-size: 12px; color: var(--ink-faint); font-style: italic; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-faint); display: grid; gap: 8px; }
+  footer .cov { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); }
+  .tag.live::before { content: "● "; color: var(--up); }
+  .tag.wait::before { content: "● "; color: var(--accent); }
+  .disc { line-height: 1.6; }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <div class="eyebrow">Pre-Market · Kick-Off del Día</div>
+      <h1>Daily Report — LatAm Macro</h1>
+      <div class="sub" id="subhead"></div>
+    </div>
+    <div class="status"><div class="pills" id="pills"></div><div class="pill" id="nextopen" style="border-style:dashed"></div></div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Qué mueve el mercado hoy</h2><span class="rule"></span></div>
+    <div class="snap">
+      <div class="snap-top"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="bias" id="bias"></span><span class="fed-chip" id="fedchip" style="display:none"></span></div><span class="demo-tag" id="autotag"></span></div>
+      <ul class="bullets" id="bullets"></ul>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div id="fut-wrap"><div class="fvm-sub" style="margin-top:16px">Futuros US · Pre-market</div><div class="kpis" id="futures"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Calendario Económico · Hoy y Próximo Hábil</h2><span class="rule"></span></div>
+    <div class="cal-grid" id="calendar"></div>
+    <div class="cal-legend">
+      <span><span class="imp imp-high"></span>Alta</span>
+      <span><span class="imp imp-med"></span>Media</span>
+      <span><span class="imp imp-low"></span>Baja</span>
+      <span>· horas en ET salvo indicación</span>
+    </div>
+    <div id="earnings-wrap"><div class="fvm-sub">Earnings de hoy</div><div class="earn-list" id="earnings"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Market Levels</h2><span class="rule"></span></div>
+    <div class="grid2">
+      <div class="card"><h3>Monedas G5 / Majors</h3><div class="table-wrap"><table id="t-g5"></table></div></div>
+      <div class="card"><h3>Índices Accionarios</h3><div class="table-wrap"><table id="t-idx"></table></div></div>
+      <div class="card"><h3>Monedas Asiáticas</h3><div class="table-wrap"><table id="t-asia"></table></div></div>
+      <div class="card"><h3>Monedas LatAm</h3><div class="table-wrap"><table id="t-latam"></table></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Commodities</h2><span class="rule"></span></div>
+    <div class="card"><div class="table-wrap"><table id="t-commod"></table></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Tasas · Soberanas 2Y / 5Y / 10Y</h2><span class="rule"></span></div>
+    <div class="card"><div class="table-wrap"><table id="t-rates"></table></div></div>
+    <div class="card" id="embi-card" style="margin-top:14px"><h3>Riesgo País · EMBI (bp)</h3><div class="table-wrap"><table id="t-embi"></table></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>LatAm · End of Day</h2><span class="rule"></span></div>
+    <div class="eod" id="eod"></div>
+  </section>
+
+  <section id="fv-section">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Fair Value · Desvíos (LatAm)</h2><span class="rule"></span></div>
+    <div class="grid2">
+      <div class="card"><h3>FX · Actual vs Fair Value</h3><div class="table-wrap"><table id="t-fv-fx"></table></div></div>
+      <div class="card"><h3>Tasa 10Y · Actual vs Fair Value</h3><div class="table-wrap"><table id="t-fv-rates"></table></div></div>
+    </div>
+    <div class="cal-legend" id="fv-note"></div>
+  </section>
+
+  <section id="fvm-section">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Fair Value Models · Precio vs Modelo</h2><span class="rule"></span></div>
+    <div class="fvm-legend">
+      <span><span class="sw obs"></span>Observado (real)</span>
+      <span><span class="sw fair"></span>Fair value (modelo)</span>
+      <span id="fvm-range" style="color:var(--ink-faint); font-family:var(--mono); font-size:11px"></span>
+    </div>
+    <div class="fvm-sub">Monedas · FX (moneda / USD)</div>
+    <div class="chart-grid" id="fvm-fx"></div>
+    <div class="fvm-sub">Tasas soberanas · 10 años (%)</div>
+    <div class="chart-grid" id="fvm-rates"></div>
+  </section>
+
+  <footer>
+    <div class="cov" id="coverage"></div>
+    <div class="disc">Fuentes: yfinance, FRED, ECB, MOF Japón, BCCh, BCRP. Δ1D% vs. cierre previo; Δ en bp para tasas; ΔYTD% base 1er dato del año.
+      Uso interno / informativo — no constituye recomendación de inversión.</div>
+  </footer>
+</div>
+
+<script>
+const PAYLOAD = {"meta": {"subhead": "Lunes, <b>7 de diciembre de 2026</b> · Generado <b>07:55 hrs (Santiago)</b>", "next_open": "Próxima apertura US cash · 09:30 ET"}, "status": [{"label": "Asia · cerrada", "state": "closed"}, {"label": "Europa · abierta", "state": "open"}, {"label": "EE.UU. · pre-market", "state": "pre"}], "snapshot": {"bias": {"text": "Risk-off moderado: la tecnología sigue bajo presión tras el desplome del viernes (Nvidia retrasó su 10-Q), Taiwán cae 4,1% y el mercado se posiciona para un alza de la Fed el miércoles pese a un payroll negativo", "dir": "off"}, "auto_tag": "narrativa generada · 7 de diciembre de 2026", "bullets": [{"lead": "Tecnología e IA, otra vez en el foco:", "body": "el viernes el S&P 500 cayó 1,47% (7.297) y el Nasdaq 2,37% luego de que Nvidia retrasara la presentación de su 10-Q para revisar sus divulgaciones. Esta mañana los futuros del Nasdaq ceden 0,49% y los del S&P 0,10%, mientras el Dow (YM +0,19%) y el Russell (+0,13%) resisten."}, {"lead": "Payroll negativo, Fed igual sube:", "body": "las nóminas de noviembre cayeron en 6 mil (consenso +86-92 mil), con revisiones de -78 mil y desempleo en 4,0%. Aun así, CME FedWatch asigna ~93% a un alza de 25 pb el 9-dic (desde 3,75-4,00%) y ~7% a 50 pb; el UST 10Y está en 5,08% y el 2Y en 4,86%."}, {"lead": "Asia mixta, Taiwán castigada:", "body": "el Taiex se desplomó ~4,1% después de que el gobierno confirmara que coopera con una investigación de EE.UU. por posible transbordo ilegal de servidores de IA hacia China; el Kospi cedió 0,34% y el Nikkei 0,54%, mientras el Hang Seng subió 0,36%. En Europa, el Euro Stoxx 50 está plano (+0,05%)."}, {"lead": "Dólar a la baja, crudo firme:", "body": "el DXY cae 0,21% a 104,68 (+6,4% YTD) y el EUR/USD sube 0,51% a 1,0868. El Brent avanza 0,64% a US$92,22 por temores de suministro en Medio Oriente (WTI US$83,59); el oro sube 0,31% a US$3.795 y el cobre 0,41% a US$5,60/lb."}, {"lead": "LatAm FX, presión selectiva:", "body": "el USD/MXN sube 0,73% a 19,70 y el USD/BRL 0,46% a 5,68, con el Bovespa -4,5% en el mes; el USD/CLP está casi plano en 1.030 (+2,3% MTD, +14,5% YTD), con Dipres liquidando hasta US$1.000 millones semanales en diciembre. El COP es la excepción: el USD/COP cae 1,23% a 3.491."}, {"lead": "Fair value y riesgo país:", "body": "el MXN y el BRL cotizan ~4,3% más débiles que su valor justo (z +1,62 y +1,33), mientras el COP está 5,0% más fuerte que el suyo (z -1,23); ninguno llega a |z|≥2. El CLP está en fair value (z -0,03) y el BCP 10Y (6,06%) queda 32 pb bajo su valor justo (z -0,53). En EMBI, Chile sigue como el más bajo (88 pb) vs Perú 107, Brasil 172, Colombia 198 y México 199."}]}, "calendar": {"today_label": "Hoy · Lun 7 dic", "tomorrow_label": "Mañana · Mar 8 dic", "today": [{"time": "overnight", "reg": "JP", "name": "PIB 3T (estimación final)", "imp": "med"}, {"time": "06:00 ET", "reg": "CL", "name": "IPC (nov), INE", "imp": "high", "meta": "fecha por confirmar (8-dic feriado) · previo +0,5% m/m, 4,5% a/a"}, {"time": "11:00 ET", "reg": "US", "name": "Expectativas del consumidor NY Fed (nov)", "imp": "low"}, {"time": "15:00 ET", "reg": "US", "name": "Crédito al consumo (oct)", "imp": "low", "meta": "cons. +US$14,2 mil mn · previo +US$27,8 mil mn"}], "tomorrow": [{"time": "overnight", "reg": "AU", "name": "Decisión de tasa RBA", "imp": "high"}, {"time": "08:30 ET", "reg": "US", "name": "Balanza comercial (oct)", "imp": "med"}, {"time": "todo el día", "reg": "US", "name": "FOMC — inicio de reunión de 2 días (decisión 9-dic)", "imp": "high"}, {"time": "—", "reg": "CL", "name": "Feriado (Inmaculada Concepción) — mercado local cerrado", "imp": "low"}]}, "kpis": [{"name": "S&P 500", "val": "7,297.1", "chg": "-1.47%", "dir": "down"}, {"name": "DXY", "val": "104.67", "chg": "-0.22%", "dir": "down"}, {"name": "USD/CLP", "val": "1,030.4", "chg": "+0.10%", "dir": "up"}, {"name": "Cobre US$/lb", "val": "5.5980", "chg": "+0.36%", "dir": "up"}, {"name": "Bund 10Y", "val": "n/d", "chg": "", "dir": "flat"}, {"name": "WTI US$/bbl", "val": "83.62", "chg": "+0.57%", "dir": "up"}], "levels": {"g5": [["DXY", 104.673, -0.2164, 0.2711, 6.3534], ["EUR/USD", 1.0868, 0.5108, -0.5934, -7.5068], ["USD/JPY", 160.935, 0.2223, 0.8611, 2.6823], ["GBP/USD", 1.2997, 0.2431, -0.7574, -3.5353], ["USD/CHF", 0.8516, -0.1501, 1.7942, 7.5187], ["USD/CAD", 1.4273, 0.286, 0.1445, 4.0617], ["AUD/USD", 0.6602, -0.285, -0.6945, -1.1495]], "asia": [["USD/CNY", 6.6636, 0.0541, -0.006, -4.7526], ["USD/KRW", 1312.62, -0.2864, -1.4157, -9.0757], ["USD/INR", 92.715, 0.5041, -0.2936, 3.0603], ["USD/SGD", 1.2941, 0.0216, 0.2844, 0.7317]], "latam": [["USD/CLP", 1030.39, 0.0971, 2.3009, 14.5336, [917.23, 913.75, 910.64, 905.4, 903.52, 883.67, 887.29, 859.75, 860.04, 855.16, 865.72, 860.66, 899.92, 888.69, 906.91, 917.36, 926.11, 916.46, 886.23, 891.94, 904.47, 896.12, 886.62, 897.73, 894.03, 894.96, 915.18, 886.35, 918.22, 925.06, 934.66, 924.48, 941.89, 925.05, 915.38, 914.0, 922.27, 922.67, 932.64, 940.32, 960.07, 962.54, 981.21, 978.14, 981.09, 959.593, 992.42, 954.9886, 975.0714, 990.2245, 1007.2154, 1030.39]], ["USD/BRL", 5.6846, 0.4612, 2.2852, 3.0379, [5.3093, 5.4055, 5.5213, 5.5425, 5.4075, 5.3737, 5.3687, 5.1836, 5.2375, 5.1962, 5.2205, 5.152, 5.2773, 5.1624, 5.1929, 5.2326, 5.1928, 5.1506, 4.9848, 5.008, 5.0175, 4.9323, 5.0249, 5.0117, 5.0729, 5.0774, 5.1921, 5.1221, 5.2075, 5.2206, 5.1635, 5.0909, 5.0969, 5.0781, 5.1218, 5.1998, 5.1931, 5.1611, 5.101, 5.1028, 5.1241, 5.1905, 5.2226, 5.0177, 5.0966, 4.9602, 5.4351, 5.5034, 5.6648, 5.948, 5.5576, 5.6846]], ["USD/MXN", 19.799, 0.4857, 0.8102, 10.0883, [18.2186, 18.0315, 17.9934, 17.8965, 17.9157, 17.9091, 17.5771, 17.1625, 17.2384, 17.1839, 17.1184, 17.1789, 17.6709, 17.5898, 17.653, 17.7291, 17.8846, 17.5141, 17.254, 17.3203, 17.5259, 17.254, 17.1674, 17.3048, 17.3842, 17.3263, 17.4211, 17.2977, 17.6207, 17.5543, 17.568, 17.37, 17.5132, 17.3446, 17.2041, 17.03, 16.9454, 16.9635, 16.9102, 16.9849, 17.1634, 17.7387, 18.3143, 18.1867, 18.4418, 18.719, 18.7938, 18.6374, 18.5258, 19.0764, 19.6399, 19.799]], ["USD/COP", 3491.49, -1.2266, 3.3805, -7.3435, [3795.24, 3801.5, 3861.96, 3695.25, 3748.3701, 3713.6399, 3675.5, 3652.96, 3644.71, 3663.72, 3663.75, 3710.1101, 3801.26, 3709.0701, 3699.3899, 3703.23, 3681.8301, 3689.4299, 3595.01, 3584.51, 3633.97, 3725.0601, 3792.6201, 3724.8501, 3635.6599, 3575.0701, 3558.6699, 3458.8, 3442.6799, 3387.24, 3343.1101, 3231.45, 3212.6499, 3121.9299, 3158.6101, 3123.8401, 3074.6001, 3162.04, 3152.1799, 3101.55, 3166.6899, 3356.6799, 3318.53, 3224.1399, 3175.5901, 3055.6523, 3048.575, 3120.0396, 3318.22, 3309.5249, 3377.3206, 3491.49]], ["USD/PEN", 3.48, 0.1727, 3.2247, 5.5223, [3.36, 3.368, 3.3635, 3.2976, 3.362, 3.36, 3.289, 3.345, 3.2971, 3.356, 3.2746, 3.358, 3.417, 3.432, 3.416, 3.3834, 3.495, 3.425, 3.387, 3.437, 3.523, 3.462, 3.427, 3.411, 3.3374, 3.4025, 3.3321, 3.3445, 3.42, 3.416, 3.406, 3.3185, 3.3323, 3.3193, 3.3101, 3.3078, 3.3525, 3.349, 3.363, 3.2497, 3.2745, 3.2849, 3.3491, 3.44, 3.334, 3.327, 3.3521, 3.3464, 3.3052, 3.3199, 3.3713, 3.48]], ["USD/ARS", 1621.0, 0.2218, 3.8879, 11.8098, [1446.0074, 1436.4828, 1450.1141, 1450.4955, 1469.7388, 1467.3881, 1435.6866, 1442.8112, 1445.0072, 1403.9891, 1393.4774, 1379.7451, 1415.0011, 1399.483, 1396.2208, 1397.2646, 1382.495, 1392.8759, 1366.0009, 1374.7286, 1390.9951, 1387.745, 1392.007, 1397.1635, 1412.2506, 1438.9944, 1433.2506, 1441.4675, 1479.236, 1489.545, 1487.486, 1476.0139, 1488.9989, 1488.9976, 1499.7524, 1491.7407, 1497.259, 1512.1798, 1508.399, 1512.759, 1509.9384, 1519.8617, 1524.8768, 1516.4976, 1513.026, 1529.2455, 1535.5938, 1544.5067, 1545.9379, 1568.8053, 1560.3359, 1621.0]]], "idx": [["S&P 500", 7297.0698, -1.4706, -0.6489, 6.395, [6602.9902, 6812.6299, 6846.5098, 6816.5098, 6878.4902, 6896.2402, 6920.9302, 6944.4702, 6915.6099, 6939.0298, 6932.2998, 6836.1699, 6837.75, 6881.6201, 6795.9902, 6699.3799, 6581.0, 6343.7202, 6616.8501, 6967.3799, 7137.8999, 7135.9502, 7365.1201, 7444.25, 7432.9702, 7563.6299, 7584.3101, 7394.2998, 7500.5801, 7354.02, 7537.4302, 7515.3398, 7509.2002, 7428.7798, 7736.52, 7728.2002, 7691.7598, 7677.2798, 7631.4702, 7636.3599, 7551.8101, 7706.0298, 7651.54, 7801.77, 7718.9399, 7663.4302, 7720.3901, 7353.73, 7592.3999, 7175.8301, 7297.4902, 7297.0698]], ["Nasdaq", 24186.7793, -2.3664, -1.1946, 4.0935, [22273.0801, 23275.9199, 23545.9004, 23057.4102, 23428.8301, 23419.0801, 23584.2793, 23530.0195, 23501.2402, 23461.8203, 23031.2109, 22546.6699, 22627.2695, 22748.8594, 22695.9492, 22374.1797, 21946.7598, 20794.6406, 22017.8496, 23639.0801, 24657.5703, 24673.2402, 25838.9395, 26402.3398, 26270.3594, 26917.4707, 26830.9609, 25809.6602, 26517.9297, 25297.6191, 26121.1602, 25873.1797, 25837.2109, 24876.9102, 26584.9902, 26445.4492, 26289.7109, 26151.3008, 26099.7695, 26253.3398, 25978.4297, 26936.0391, 26861.0605, 27538.6895, 26692.8691, 26008.8594, 26184.7207, 24315.0, 25366.0898, 23879.1992, 24129.5, 24186.7793]], ["Dow Jones", 50760.7891, -0.7742, -0.1238, 4.9158, [46245.4102, 47289.3281, 47739.3203, 48416.5586, 48362.6797, 48367.0586, 48996.0781, 49442.4414, 49098.7109, 48892.4688, 50115.6719, 49500.9297, 48804.0586, 48904.7812, 47740.8008, 46946.4102, 46208.4688, 45216.1406, 46584.4609, 48535.9883, 49490.0312, 48861.8086, 49910.5898, 49693.1992, 50009.3516, 50668.9688, 51561.9297, 50848.75, 51564.6992, 51876.1094, 53055.9102, 52498.6406, 52224.6406, 52747.3203, 54085.8789, 53791.8516, 53343.3984, 53577.3984, 52766.8789, 52380.6602, 51461.8984, 51511.5898, 50906.0508, 51179.8711, 51621.4805, 52867.9805, 52342.5586, 51523.0586, 52297.0898, 49097.0586, 50774.9414, 50760.7891]], ["Euro Stoxx 50", 6205.5098, 0.064, 1.8618, 4.7575, [5528.6699, 5667.48, 5725.5898, 5752.52, 5743.6899, 5931.79, 6029.8301, 5882.8799, 5933.2002, 5970.4702, 6035.6401, 6103.3701, 6173.3198, 5870.9199, 5794.6802, 5736.8501, 5649.3301, 5732.71, 5926.1099, 6057.71, 5860.3198, 5869.6299, 5808.4502, 5976.0698, 6055.1099, 6103.3301, 6056.96, 6323.27, 6267.5298, 6360.4702, 6284.27, 6283.6099, 6280.9399, 6358.0098, 6523.8599, 6539.5898, 6462.2202, 6485.6699, 6392.9302, 6325.1299, 6236.2002, 6302.8198, 6238.5, 6173.3701, 6204.23, 6116.23, 6176.0601, 6290.4502, 6348.3501, 6074.4702, 6092.0898, 6205.5098]], ["Nikkei 225", 59623.3594, -0.5361, -0.7448, 15.0302, [50842.9297, 48702.9805, 49559.0703, 49864.6797, 50602.8008, 49512.2812, 50344.1016, 52518.0781, 54341.2305, 52774.6406, 53358.7109, 54293.3594, 57639.8398, 57467.8281, 58850.2695, 55620.8398, 53819.6094, 51515.4883, 51885.8516, 53413.6797, 57877.3906, 59349.1719, 59917.4609, 62417.8789, 60815.9492, 65158.1914, 66934.3281, 64024.6016, 69317.5, 72353.9609, 69468.1094, 69737.6875, 67743.5, 66115.6016, 61434.1914, 66300.4375, 68308.5938, 66216.7891, 66131.9766, 64214.4805, 65270.9492, 64136.25, 65481.2695, 70683.9766, 67744.2891, 62907.8398, 64659.4688, 57434.7695, 61142.3516, 56436.6484, 60070.75, 59623.3594]], ["Hang Seng", 22351.8594, 0.3562, -2.404, -15.1361, [25930.0293, 25894.5508, 26095.0508, 25434.2305, 25235.4102, 25774.1406, 26338.4707, 26608.4805, 26563.9004, 26765.5195, 26775.5703, 27027.1602, 26705.9395, 26381.0195, 25321.3398, 25716.7598, 25500.5801, 24856.4297, 25116.5293, 25872.3203, 26163.2402, 26111.8398, 26626.2793, 26389.0391, 25386.5195, 25182.3906, 24961.9492, 24718.0996, 23768.5195, 23026.6797, 23496.8906, 24340.7305, 24892.6602, 25807.9199, 25915.8203, 25440.1699, 25495.0703, 25652.9707, 25311.2109, 25274.9609, 24713.7793, 24834.1191, 24613.2695, 23785.7891, 24062.7207, 23211.8105, 23393.3203, 24448.9492, 23753.8398, 22383.7402, 22902.4297, 22351.8594]], ["Kospi", 5223.9399, -0.336, 0.0531, 21.2155, [4011.5701, 3853.26, 3926.5901, 4100.0498, 4167.1602, 4020.55, 4220.5601, 4552.3701, 4797.5498, 4952.5298, 5221.25, 5163.5698, 5522.27, 5969.6401, 5093.54, 5609.9502, 5925.0298, 5642.21, 5478.7002, 5872.3398, 6226.0498, 6475.8101, 6598.8701, 7822.2402, 7516.04, 8047.5098, 8801.4902, 7730.8198, 8864.2402, 8471.0195, 8303.4102, 7246.79, 6820.6001, 6690.6201, 6595.4502, 6258.77, 6977.9399, 6696.96, 6820.02, 6995.3901, 6684.3701, 7007.7202, 6838.04, 6625.9302, 5668.0498, 5469.4702, 5859.0801, 5018.8501, 5100.5, 4708.54, 5221.1699, 5223.9399]], ["IPSA", null, null, null, null, null], ["Bovespa", 170285.0, -0.2449, -4.5209, 6.0708, [156993.0, 155910.0, 161092.0, 157981.0, 158578.0, 160456.0, 161870.0, 161973.0, 166277.0, 181919.0, 185674.0, 185929.0, 188534.0, 191005.0, 180464.0, 179285.0, 180271.0, 182733.0, 188052.0, 197324.0, 196132.0, 188619.0, 187691.0, 177098.0, 177356.0, 175744.0, 170331.0, 171497.0, 168278.0, 171990.0, 172788.0, 172742.0, 173714.0, 174042.0, 177999.0, 172513.0, 166934.0, 171032.0, 175665.0, 185147.0, 185501.0, 186596.0, 182991.0, 206912.0, 206888.0, 206495.0, 171006.0, 166192.0, 171324.0, 166376.0, 176573.0, 170285.0]], ["IPC (Mexbol)", 71555.6719, -0.2465, -0.5453, 11.5593, [61877.2695, 63596.7812, 63378.3008, 64326.1602, 64778.1797, 64366.6992, 64871.6992, 66649.2812, 68347.9766, 69492.4297, 70809.5703, 71478.8125, 71436.5469, 71405.7734, 67313.5, 65648.9062, 64370.9492, 67087.6406, 70221.7578, 69634.7109, 68631.1562, 67858.0938, 69855.5781, 67976.5, 68333.4688, 68587.7422, 66141.3828, 67954.5469, 67705.3672, 67226.0078, 67060.4922, 66496.1016, 66122.7812, 67157.9062, 66697.2188, 66438.5781, 64254.9805, 65770.8516, 65430.3203, 64727.5391, 64216.9805, 64456.5898, 65110.5703, 65312.4609, 66965.1484, 70249.5391, 69182.3906, 71087.5625, 71811.2031, 68629.4609, 71657.8828, 71555.6719]], ["Merval", 2848945.25, null, 0.0, 0.0, [2848945.25]]], "commod": [["Cobre (US$/lb)", 5.598, 0.3586, 2.4899, -0.7447], ["Oro (US$/oz)", 3793.7, 0.2749, 3.489, -12.3776], ["Plata (US$/oz)", 45.855, 0.3765, 6.8433, -35.0091], ["Brent (US$/bbl)", 92.24, 0.6657, -3.5752, 51.8354], ["WTI (US$/bbl)", 83.62, 0.5652, 1.4806, 45.8828], ["Gas Natural (US$/MMBtu)", 3.504, -2.2321, 3.5767, -3.1509]]}, "futures": [["S&P (ES)", 7293.0, -0.1643, -0.789, 5.688], ["Nasdaq (NQ)", 26773.75, -0.6088, -1.2057, 5.4697], ["Dow (YM)", 50887.0, 0.1535, 0.0708, 4.6713], ["Russell (RTY)", 2775.5, 0.0721, 0.8026, 10.0297]], "fed": {"text": "~93% alza 25 pb · 9-dic (3,75-4,00%) · ~7% 50 pb"}, "earnings": [{"name": "Hello Group (MOMO)", "when": "pre", "note": "resultados 3T (fecha según agregadores)"}, {"name": "Toll Brothers (TOL)", "when": "post", "note": "4T fiscal; call el 8-dic"}], "rates": [["🇺🇸 US UST", [4.86, 0.0], [4.92, 1.0], [5.08, 1.0], [4.13, 4.13, 4.13, 4.0, 4.11, 4.14, 4.16, 4.12, 4.18, 4.15, 4.26, 4.24, 4.22, 4.04, 4.03, 4.05, 4.15, 4.2, 4.39, 4.33, 4.29, 4.29, 4.3, 4.4, 4.41, 4.47, 4.56, 4.47, 4.56, 4.43, 4.41, 4.48, 4.54, 4.55, 4.69, 4.75, 4.72, 4.72, 4.7, 4.75, 4.83, 5.01, 5.11, 5.24, 5.22, 5.09, 5.0, 4.91, 4.88, 5.1, 4.85, 5.08]], ["🇪🇺 Euro (AAA)", [3.04, -4.5], [3.06, -3.8], "pending", [2.7848, 2.7418, 2.6652, 2.6978, 2.7254, 2.7238, 2.8113, 2.7738, 2.9378, 2.9448, 2.9641, 2.9627, 2.907, 2.933, 2.8917, 2.9032, 2.8128, 2.7715, 2.8173, 2.9744, 3.0117, 3.1504, 2.9793, 3.0746, 3.0707, 3.1255, 3.1495, 3.1914, 3.0349, 3.0877, 3.0089, 2.9707, 2.9634, 3.137, 3.1773, 3.207, 3.1855, 3.1761, 3.2782, 3.2773, 3.3465, 3.5227, 3.4738, 3.6077, 3.5384, 3.3904, 3.3694, 3.3265, 3.272, 3.4246, 3.2592, 3.3089]], ["🇯🇵 Japan JGB", [1.8, 4.3], [2.09, 0.1], [2.71, 0.1], [1.684, 1.704, 1.759, 1.825, 1.897, 1.958, 1.98, 2.042, 2.123, 2.182, 2.28, 2.237, 2.249, 2.238, 2.157, 2.132, 2.18, 2.255, 2.322, 2.368, 2.411, 2.423, 2.392, 2.468, 2.527, 2.729, 2.686, 2.682, 2.715, 2.589, 2.677, 2.644, 2.834, 2.713, 2.745, 2.757, 2.813, 2.873, 2.854, 2.897, 2.966, 2.92, 2.993, 3.082, 3.103, 2.948, 2.914, 2.876, 2.696, 2.899, 2.838, 2.71]], ["🇨🇱 Chile BCP", [5.12, 2.0], [5.69, -1.0], [6.06, -2.0], [5.6, 5.59, 5.63, 5.57, 5.64, 5.65, 5.6, 5.63, 5.58, 5.57, 5.54, 5.55, 5.44, 5.35, 5.32, 5.35, 5.41, 5.36, 5.33, 5.33, 5.31, 5.28, 5.4, 5.49, 5.74, 5.62, 5.45, 5.39, 5.58, 5.6, 5.53, 5.62, 5.57, 5.56, 5.46, 5.5, 5.5, 5.42, 5.54, 5.68, 5.66, 5.72, 6.03, 6.14, 6.09, 5.99, 5.97, 5.99, 5.92, 6.1, 6.03, 6.06]], ["🇨🇱 Chile SPC", [5.12, -0.5], [5.44, -3.6], [5.82, -5.1], [5.198, 5.2031, 5.2944, 5.2792, 5.2842, 5.2437, 5.2437, 5.269, 5.2995, 5.2284, 5.2639, 5.1676, 5.2437, 5.1777, 5.2944, 5.5582, 5.5328, 5.4009, 5.3756, 5.3096, 5.3096, 5.4212, 5.3705, 5.4161, 5.4517, 5.3756, 5.3654, 5.3553, 5.2183, 5.2234, 5.2183, 5.3857, 5.5328, 5.4719, 5.5075, 5.5683, 5.614, 5.6444, 5.7307, 5.7002, 5.8829, 5.8981, 6.1315, 6.0452, 5.9285, 5.893, 5.9387, 5.685, 5.8778, 5.7814, 5.7713, 5.8169]]], "eod": [{"flag": "🇨🇱", "country": "Chile", "tk": "USD/CLP", "rows": [["USD/CLP spot", "1,030.4", ""], ["Δ1D", "+0.10%", "up"], ["TPM", "4.50%", ""]], "note": ""}, {"flag": "🇧🇷", "country": "Brasil", "tk": "USD/BRL", "rows": [["USD/BRL", "5.6846", ""], ["Δ1D", "+0.46%", "up"], ["Bovespa", "-0.24%", "down"]], "note": ""}, {"flag": "🇲🇽", "country": "México", "tk": "USD/MXN", "rows": [["USD/MXN", "19.80", ""], ["Δ1D", "+0.49%", "up"], ["IPC", "-0.25%", "down"]], "note": ""}, {"flag": "🇨🇴", "country": "Colombia", "tk": "USD/COP", "rows": [["USD/COP", "3,491.5", ""], ["Δ1D", "-1.23%", "down"], ["YTD", "-7.34%", "down"]], "note": ""}, {"flag": "🇵🇪", "country": "Perú", "tk": "USD/PEN", "rows": [["Interbancario", "3.4770", ""], ["Spot", "3.4800", ""], ["Δ1D", "+0.17%", "up"]], "note": "Fuente ancla: BCRP."}], "fairvalue": {"asof": "2026-12-07", "fx": [{"ccy": "CLP", "actual": 1035.9, "fair": 1036.7594, "dev_pct": -0.08, "z": -0.03, "z_series": [0.877, 1.141, 1.477, 1.074, 1.146, 0.734, 0.788, 0.218, 0.103, -0.674, -0.179, -0.14, -0.4, -0.28, -0.779, -0.916, -0.997, -0.397, -0.529, -0.421, -0.109, 0.182, -0.399, -0.773, -1.235, -0.574, -1.072, -0.662, -0.561, -0.55, -0.474, -0.475, 0.061, -0.259, -0.206, -0.009, 0.184, 0.65, 0.848, 0.861, 0.564, 0.593, 0.428, 0.332, 0.399, 0.34, 0.734, -0.024, -0.026, -0.633, -0.527, -0.029]}, {"ccy": "BRL", "actual": 5.681, "fair": 5.4479, "dev_pct": 4.28, "z": 1.33, "z_series": [-0.099, 0.302, 0.337, -0.594, -0.4, -0.135, 0.22, -0.367, -0.484, -0.348, -0.737, -0.023, 0.465, 0.773, 0.933, 1.341, 1.021, 0.196, -0.12, 0.684, -0.468, -0.378, 0.085, -0.574, -0.393, -0.057, -1.132, -2.092, -2.203, -1.866, -1.591, -1.153, -1.308, -1.494, -0.363, 0.391, 0.307, 0.855, 0.996, 1.443, 0.215, 0.308, -1.087, -1.433, -0.252, -0.971, 1.32, 1.064, 1.429, 1.738, -0.209, 1.331]}, {"ccy": "MXN", "actual": 19.7303, "fair": 18.9216, "dev_pct": 4.27, "z": 1.62, "z_series": [-0.234, 0.414, 0.923, 0.243, 0.319, 0.695, 1.176, -0.717, -0.828, -1.534, -0.832, -1.145, -0.821, -0.676, -0.469, 0.018, 0.05, 0.012, -0.115, 0.754, 0.259, 0.388, 0.193, -0.113, -0.208, -1.108, -1.175, -2.089, -2.017, -1.606, -1.161, -0.989, -1.221, -1.042, -0.455, -0.552, -0.403, -0.304, 0.142, 0.275, 0.168, 0.769, 1.474, 1.687, 1.44, 1.16, 0.751, 0.333, -0.538, -1.405, 0.424, 1.616]}, {"ccy": "PEN", "actual": 3.4732, "fair": 3.4568, "dev_pct": 0.48, "z": 0.24, "z_series": [-0.773, -0.432, -0.093, -0.292, 0.295, 0.53, 0.924, 0.604, 0.534, -0.125, 0.379, 0.223, 0.164, 0.074, 0.343, -0.265, -0.817, 0.46, 0.391, 1.38, 1.135, 0.77, 0.458, 0.572, 0.227, -0.229, -0.044, -0.409, -0.351, -0.562, -0.648, -0.616, -0.461, -0.408, -0.429, -0.438, -0.412, -0.006, 0.109, 0.257, -0.291, 1.02, 0.666, 0.671, 0.322, 0.212, 0.483, -0.121, -0.441, -0.294, -0.39, 0.241]}, {"ccy": "COP", "actual": 3506.3567, "fair": 3692.2657, "dev_pct": -5.04, "z": -1.23, "z_series": [0.209, -0.557, -0.173, -0.407, -0.453, -0.623, 0.261, -0.192, -0.027, -0.302, -0.171, 0.315, 0.373, -0.073, -0.239, -0.279, 0.13, 0.769, 0.582, 1.205, 2.115, 3.146, 3.015, 2.007, 1.573, 1.058, -0.135, -1.562, -1.371, -1.662, -1.722, -1.596, -2.322, -1.064, -1.434, -1.325, -1.976, -0.382, -0.729, -0.768, -0.189, 1.037, 0.222, -0.305, -0.593, -1.26, -1.275, -1.5, -1.133, -1.219, -1.391, -1.23]}], "rates": [{"ccy": "CLP", "actual": 6.06, "fair": 6.38, "dev_bp": -32.0, "z": -0.53, "z_series": [-0.269, -0.234, -0.303, -0.463, -0.544, -0.623, -0.77, -0.827, -0.769, -0.696, -0.628, -0.746, -0.774, -0.39, -0.671, -0.638, -0.735, -0.796, -0.724, -0.462, -0.478, -0.788, -0.744, -0.673, -0.577, -0.877, -0.89, -0.623, -0.617, -0.886, -0.672, -0.666, -0.661, -0.786, -0.884, -0.873, -0.818, -0.981, -1.02, -0.79, -0.663, -0.616, -0.875, -0.774, -0.868, -0.745, -0.675, -0.682, -0.889, -0.487, -0.475, -0.525]}], "embi": [{"ccy": "CLP", "bp": 88.0, "chg_bp": 0.0, "series": [90.0, 91.0, 89.0, 93.0, 90.0, 89.0, 88.0, 92.0, 94.0, 91.0, 93.0, 89.0, 87.0, 99.0, 98.0, 101.0, 95.0, 86.0, 85.0, 83.0, 84.0, 84.0, 87.0, 88.0, 85.0, 88.0, 82.0, 89.0, 83.0, 84.0, 85.0, 85.0, 92.0, 93.0, 88.0, 90.0, 94.0, 89.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0, 88.0]}, {"ccy": "BRL", "bp": 172.0, "chg_bp": 0.0, "series": [199.0, 198.0, 195.0, 198.0, 191.0, 186.0, 186.0, 192.0, 199.0, 196.0, 194.0, 194.0, 188.0, 200.0, 195.0, 196.0, 190.0, 185.0, 180.0, 174.0, 171.0, 176.0, 179.0, 179.0, 174.0, 182.0, 176.0, 183.0, 178.0, 179.0, 174.0, 171.0, 183.0, 174.0, 172.0, 180.0, 181.0, 174.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0, 172.0]}, {"ccy": "MXN", "bp": 199.0, "chg_bp": 0.0, "series": [221.0, 224.0, 219.0, 226.0, 222.0, 219.0, 214.0, 216.0, 211.0, 215.0, 221.0, 220.0, 220.0, 229.0, 230.0, 228.0, 214.0, 207.0, 208.0, 204.0, 197.0, 200.0, 209.0, 211.0, 200.0, 200.0, 197.0, 207.0, 204.0, 204.0, 203.0, 202.0, 212.0, 202.0, 195.0, 199.0, 202.0, 198.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0, 199.0]}, {"ccy": "PEN", "bp": 107.0, "chg_bp": 0.0, "series": [129.0, 132.0, 133.0, 138.0, 130.0, 128.0, 129.0, 130.0, 138.0, 138.0, 140.0, 138.0, 135.0, 142.0, 133.0, 138.0, 129.0, 126.0, 125.0, 120.0, 118.0, 115.0, 118.0, 115.0, 109.0, 109.0, 104.0, 114.0, 110.0, 108.0, 105.0, 107.0, 113.0, 111.0, 106.0, 112.0, 116.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0]}, {"ccy": "COP", "bp": 198.0, "chg_bp": 0.0, "series": [276.0, 266.0, 280.0, 278.0, 258.0, 258.0, 262.0, 264.0, 259.0, 262.0, 280.0, 292.0, 278.0, 276.0, 272.0, 280.0, 258.0, 223.0, 221.0, 232.0, 233.0, 243.0, 252.0, 234.0, 206.0, 200.0, 179.0, 189.0, 192.0, 189.0, 187.0, 182.0, 191.0, 188.0, 188.0, 192.0, 189.0, 199.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0, 198.0]}], "rates_missing": ["BRL", "MXN", "PEN", "COP"], "range": {"start": "2021", "end": "2026"}, "charts": {"fx": [{"ccy": "CLP", "obs": [728.89, 716.46, 717.12, 707.25, 707.05, 694.47, 715.31, 721.52, 720.28, 735.13, 743.25, 754.17, 767.29, 780.08, 786.43, 767.1, 783.25, 788.98, 813.62, 813.33, 805.47, 791.3, 809.94, 837.69, 849.65, 855.94, 831.59, 805.25, 801.52, 812.24, 807.26, 812.03, 798.5, 787.98, 806.73, 850.85, 863.1, 850.78, 826.26, 827.19, 886.64, 927.53, 1042.97, 920.49, 906.03, 918.2, 898.04, 898.69, 943.07, 942.02, 967.73, 945.31, 904.42, 947.06, 881.87, 862.85, 879.19, 846.38, 812.45, 810.37, 800.78, 799.42, 798.18, 830.65, 792.18, 811.75, 795.96, 806.03, 794.44, 804.11, 793.47, 795.63, 801.66, 808.61, 828.9, 848.5, 864.72, 857.59, 892.68, 891.73, 914.3, 942.04, 922.89, 886.28, 878.99, 869.56, 880.62, 883.99, 884.45, 922.06, 927.63, 957.86, 963.68, 971.92, 945.56, 981.71, 946.71, 968.44, 954.25, 922.1, 908.95, 906.25, 938.68, 951.02, 918.86, 949.1, 938.94, 932.28, 907.35, 943.18, 923.37, 897.68, 926.07, 948.2, 956.54, 974.51, 975.41, 969.92, 991.18, 996.46, 1004.67, 982.95, 969.47, 950.43, 954.22, 932.28, 919.92, 975.82, 969.23, 945.42, 933.26, 944.84, 941.53, 937.78, 930.67, 945.39, 961.55, 976.8, 962.28, 964.15, 971.22, 948.57, 961.24, 948.77, 951.78, 940.53, 925.63, 937.15, 920.02, 914.99, 911.18, 885.71, 872.22, 857.59, 862.91, 861.19, 895.86, 915.15, 915.95, 886.09, 894.18, 887.71, 907.51, 892.91, 899.3, 921.42, 926.25, 933.92, 935.57, 916.3, 918.17, 936.32, 957.53, 964.1, 979.85, 978.56, 992.66, 984.49, 1025.06, 1035.9], "fair": [730.873, 728.743, 739.164, 739.54, 724.61, 709.105, 706.251, 714.181, 731.955, 761.839, 768.901, 774.721, 765.759, 778.534, 798.715, 778.811, 778.769, 790.03, 800.837, 753.058, 790.046, 793.567, 811.302, 812.778, 813.593, 805.713, 804.231, 787.982, 808.753, 807.351, 812.694, 828.96, 824.461, 813.978, 822.427, 842.209, 860.273, 856.623, 841.058, 852.101, 873.084, 914.482, 942.607, 918.655, 898.593, 908.026, 911.057, 900.856, 920.113, 925.202, 930.933, 927.721, 878.028, 871.226, 840.533, 831.605, 824.053, 812.909, 794.724, 797.822, 823.968, 828.265, 841.096, 842.327, 814.224, 814.77, 817.322, 820.716, 842.808, 867.772, 845.897, 836.019, 854.173, 830.73, 840.995, 856.773, 881.214, 872.746, 892.733, 894.375, 926.988, 928.206, 924.056, 900.217, 883.253, 870.664, 894.382, 875.672, 883.885, 908.874, 907.671, 922.092, 916.961, 915.642, 904.272, 918.177, 905.229, 919.635, 901.477, 899.384, 885.73, 906.723, 938.555, 950.742, 927.347, 946.461, 946.491, 953.608, 937.449, 953.499, 937.761, 915.28, 938.42, 946.874, 949.325, 980.985, 985.936, 983.265, 1018.715, 1033.64, 1030.611, 1013.5, 1013.626, 1004.993, 996.187, 963.148, 962.55, 987.049, 953.178, 945.292, 964.257, 944.05, 941.489, 941.919, 936.658, 935.719, 940.987, 952.075, 940.501, 940.647, 934.376, 923.417, 929.779, 928.252, 931.121, 941.407, 927.337, 934.586, 907.107, 892.393, 876.587, 864.571, 854.153, 852.286, 867.749, 862.302, 906.141, 936.097, 942.746, 896.175, 905.982, 901.123, 921.284, 919.747, 920.843, 935.622, 934.967, 946.245, 932.138, 921.707, 913.133, 913.147, 934.312, 949.164, 968.988, 972.641, 972.118, 994.326, 1038.074, 1036.759], "z": [-0.095, -0.596, -1.062, -1.566, -0.861, -0.732, 0.447, 0.359, -0.564, -1.252, -1.19, -0.943, 0.07, 0.07, -0.544, -0.532, 0.201, -0.047, 0.556, 2.701, 0.678, -0.1, -0.059, 1.059, 1.521, 2.122, 1.174, 0.761, -0.315, 0.212, -0.235, -0.724, -1.123, -1.139, -0.676, 0.358, 0.115, -0.24, -0.623, -1.041, 0.541, 0.497, 3.55, 0.07, 0.289, 0.391, -0.505, -0.084, 0.865, 0.632, 1.36, 0.659, 1.039, 2.928, 1.684, 1.294, 2.272, 1.416, 0.774, 0.548, -1.002, -1.244, -1.838, -0.49, -0.963, -0.13, -0.929, -0.634, -2.074, -2.673, -2.245, -1.737, -2.226, -0.947, -0.508, -0.34, -0.663, -0.615, -0.002, -0.104, -0.484, 0.519, -0.044, -0.547, -0.17, -0.045, -0.544, 0.332, 0.022, 0.505, 0.763, 1.335, 1.744, 2.093, 1.567, 2.347, 1.572, 1.814, 1.996, 0.875, 0.908, -0.018, 0.005, 0.01, -0.323, 0.098, -0.281, -0.794, -1.145, -0.382, -0.543, -0.681, -0.465, 0.049, 0.266, -0.232, -0.377, -0.479, -0.961, -1.285, -0.894, -1.074, -1.563, -1.959, -1.51, -1.143, -1.589, -0.401, 0.586, 0.005, -1.146, 0.029, 0.002, -0.155, -0.225, 0.361, 0.758, 0.9, 0.803, 0.866, 1.357, 0.943, 1.168, 0.767, 0.77, -0.033, -0.065, 0.096, 0.496, 0.877, 1.358, 0.848, 0.734, 0.218, -0.196, -0.045, -0.4, -0.794, -1.012, -0.397, -0.46, -0.526, -0.529, -1.039, -0.831, -0.537, -0.329, -0.46, 0.129, -0.206, 0.193, 0.879, 0.861, 0.548, 0.391, 0.213, 0.734, -0.349, -0.443, -0.029]}, {"ccy": "BRL", "obs": [5.684, 5.522, 5.71, 5.678, 5.454, 5.221, 5.294, 5.157, 5.119, 4.973, 5.197, 5.123, 5.151, 5.204, 5.402, 5.173, 5.24, 5.338, 5.501, 5.561, 5.615, 5.4, 5.639, 5.658, 5.674, 5.641, 5.631, 5.386, 5.287, 5.211, 5.139, 5.063, 4.964, 4.732, 4.68, 4.861, 5.028, 4.961, 4.739, 4.888, 5.149, 5.318, 5.429, 5.304, 5.109, 5.191, 5.202, 5.098, 5.144, 5.191, 5.282, 5.287, 5.147, 5.322, 5.209, 5.319, 5.212, 5.25, 5.159, 5.124, 5.254, 5.184, 5.18, 5.276, 5.137, 5.002, 5.048, 4.992, 4.933, 4.987, 4.916, 4.769, 4.79, 4.793, 4.747, 4.863, 4.986, 4.861, 4.977, 4.92, 5.13, 5.083, 5.003, 4.871, 4.865, 4.926, 4.967, 4.856, 4.911, 4.922, 4.944, 4.993, 4.929, 4.944, 4.985, 4.984, 5.029, 5.256, 5.186, 5.15, 5.156, 5.3, 5.421, 5.518, 5.411, 5.561, 5.731, 5.457, 5.481, 5.592, 5.513, 5.448, 5.628, 5.708, 5.771, 5.796, 5.889, 6.072, 6.085, 6.177, 6.056, 5.885, 5.784, 5.691, 5.878, 5.814, 5.698, 5.826, 5.862, 5.633, 5.646, 5.621, 5.633, 5.54, 5.495, 5.441, 5.582, 5.604, 5.389, 5.42, 5.447, 5.295, 5.316, 5.369, 5.384, 5.358, 5.286, 5.385, 5.395, 5.521, 5.579, 5.369, 5.293, 5.25, 5.222, 5.158, 5.164, 5.232, 5.153, 4.992, 4.971, 4.919, 5.038, 5.017, 5.061, 5.199, 5.131, 5.109, 5.109, 5.114, 5.138, 5.107, 5.148, 5.198, 4.994, 5.009, 5.441, 5.562, 5.898, 5.681], "fair": [5.304, 5.424, 5.403, 5.292, 5.254, 5.108, 5.172, 5.054, 5.067, 5.134, 5.246, 5.417, 5.216, 5.319, 5.471, 5.337, 5.339, 5.348, 5.329, 5.197, 5.308, 5.375, 5.584, 5.762, 5.655, 5.519, 5.432, 5.276, 5.285, 5.209, 5.227, 5.178, 5.061, 5.099, 5.054, 5.215, 5.114, 5.061, 4.92, 4.921, 5.081, 5.283, 5.321, 5.278, 5.303, 5.374, 5.459, 5.397, 5.57, 5.457, 5.501, 5.378, 5.172, 5.22, 5.181, 5.19, 4.995, 5.03, 4.971, 4.983, 5.056, 5.137, 5.115, 5.31, 5.062, 4.92, 4.951, 5.09, 5.063, 5.147, 5.031, 4.97, 5.016, 4.815, 4.823, 4.889, 4.909, 4.866, 4.893, 4.858, 5.061, 5.026, 5.03, 5.052, 4.938, 4.975, 5.172, 4.974, 4.991, 5.15, 5.081, 5.141, 5.11, 5.121, 5.028, 5.07, 4.999, 5.145, 5.128, 5.125, 5.09, 5.211, 5.302, 5.293, 5.215, 5.346, 5.472, 5.342, 5.315, 5.493, 5.361, 5.472, 5.491, 5.625, 5.641, 5.752, 5.791, 5.829, 5.95, 5.964, 5.811, 5.864, 5.891, 5.845, 5.928, 5.746, 5.682, 5.964, 5.519, 5.62, 5.633, 5.505, 5.465, 5.283, 5.323, 5.286, 5.336, 5.465, 5.422, 5.398, 5.459, 5.394, 5.482, 5.655, 5.659, 5.715, 5.625, 5.684, 5.613, 5.539, 5.46, 5.45, 5.316, 5.311, 5.306, 5.238, 5.089, 5.096, 4.947, 4.962, 4.95, 4.979, 5.032, 5.079, 5.224, 5.505, 5.461, 5.319, 5.193, 5.173, 5.072, 4.993, 4.919, 5.107, 5.19, 5.149, 5.219, 5.327, 5.599, 5.448], "z": [2.197, 0.569, 1.757, 2.234, 1.187, 0.693, 0.741, 0.643, 0.326, -1.015, -0.297, -1.773, -0.4, -0.698, -0.404, -0.995, -0.592, -0.057, 1.014, 2.148, 1.784, 0.15, 0.312, -0.578, 0.108, 0.689, 1.147, 0.656, 0.011, 0.01, -0.535, -0.712, -0.62, -2.369, -2.442, -2.228, -0.539, -0.636, -1.189, -0.215, 0.42, 0.208, 0.636, 0.156, -1.179, -1.097, -1.533, -1.81, -2.524, -1.585, -1.287, -0.542, -0.155, 0.616, 0.168, 0.78, 1.354, 1.357, 1.18, 0.887, 1.222, 0.285, 0.399, -0.204, 0.47, 0.525, 0.619, -0.621, -0.825, -1.002, -0.735, -1.308, -1.462, -0.147, -0.507, -0.169, 0.492, -0.038, 0.539, 0.399, 0.428, 0.355, -0.175, -1.162, -0.471, -0.315, -1.282, -0.769, -0.512, -1.439, -0.868, -0.925, -1.14, -1.117, -0.276, -0.544, 0.195, 0.68, 0.358, 0.154, 0.412, 0.54, 0.709, 1.325, 1.167, 1.254, 1.471, 0.68, 0.979, 0.563, 0.889, -0.141, 0.781, 0.464, 0.726, 0.243, 0.534, 1.298, 0.714, 1.116, 1.313, 0.117, -0.582, -0.846, -0.274, 0.371, 0.09, -0.744, 1.911, 0.073, 0.077, 0.661, 0.96, 1.512, 1.01, 0.915, 1.436, 0.796, -0.191, 0.129, -0.071, -0.589, -0.978, -1.649, -1.584, -2.048, -1.974, -1.717, -1.26, -0.099, 0.688, -0.479, -0.135, -0.367, -0.505, -0.493, 0.465, 0.835, 1.296, 0.196, 0.134, -0.388, 0.038, -0.387, -1.006, -1.82, -1.98, -1.277, -0.514, -0.363, 0.41, 0.719, 1.443, 0.565, -1.227, -0.872, 1.32, 1.368, 1.654, 1.331]}, {"ccy": "MXN", "obs": [20.964, 20.561, 20.305, 20.054, 19.855, 19.936, 19.915, 19.943, 19.896, 20.206, 19.994, 19.963, 19.981, 20.084, 20.408, 19.992, 19.9, 20.061, 20.619, 20.223, 20.386, 20.499, 21.232, 21.391, 20.86, 20.568, 20.403, 20.439, 20.583, 20.394, 20.724, 21.303, 20.344, 19.885, 19.83, 20.18, 20.279, 19.998, 19.526, 19.657, 20.023, 20.296, 20.823, 20.541, 20.274, 20.154, 20.12, 19.838, 19.928, 20.061, 19.994, 19.837, 19.57, 19.547, 19.368, 19.698, 19.374, 19.161, 18.796, 18.781, 18.671, 18.328, 18.096, 18.872, 18.078, 18.166, 17.988, 17.87, 17.455, 17.642, 17.357, 17.079, 17.125, 16.836, 16.914, 17.078, 17.136, 16.808, 17.585, 17.163, 17.91, 18.076, 18.333, 17.485, 17.135, 17.381, 17.324, 16.977, 17.048, 17.177, 17.249, 17.133, 17.05, 16.964, 16.692, 16.67, 16.339, 17.092, 17.108, 16.805, 16.744, 17.564, 18.552, 18.424, 17.835, 17.914, 18.801, 18.987, 19.314, 19.995, 19.299, 19.634, 19.323, 19.878, 20.1, 20.342, 20.585, 20.198, 20.075, 20.55, 20.511, 20.242, 20.559, 20.261, 20.535, 20.195, 20.101, 20.488, 19.978, 19.58, 19.477, 19.304, 19.243, 18.926, 18.875, 18.621, 18.729, 18.829, 18.574, 18.597, 18.745, 18.288, 18.345, 18.393, 18.438, 18.471, 18.279, 18.406, 18.182, 17.989, 17.983, 17.915, 17.49, 17.317, 17.162, 17.256, 17.67, 17.783, 17.813, 17.25, 17.384, 17.255, 17.39, 17.351, 17.208, 17.635, 17.387, 17.53, 17.445, 17.142, 16.903, 16.978, 17.125, 17.715, 17.945, 18.421, 18.792, 18.616, 19.404, 19.73], "fair": [20.276, 20.355, 20.163, 19.819, 19.719, 19.284, 19.45, 19.172, 19.169, 19.423, 19.831, 20.592, 19.762, 20.026, 20.522, 20.064, 20.258, 20.42, 20.494, 19.908, 20.323, 20.491, 21.437, 22.291, 21.772, 21.113, 20.917, 20.748, 20.642, 20.475, 20.648, 20.909, 19.946, 19.718, 19.593, 20.269, 19.877, 19.74, 19.142, 19.353, 19.766, 20.719, 20.681, 20.466, 20.259, 20.536, 20.89, 20.591, 20.827, 20.623, 20.608, 19.85, 18.967, 19.135, 18.991, 19.183, 18.422, 18.69, 18.759, 18.632, 18.883, 18.966, 18.827, 19.516, 18.512, 18.162, 17.937, 18.25, 18.037, 18.112, 17.397, 17.083, 17.144, 16.571, 16.736, 17.167, 17.159, 16.805, 17.061, 17.157, 17.822, 17.666, 17.78, 17.503, 17.157, 17.115, 17.734, 17.258, 17.368, 17.885, 17.742, 17.891, 17.867, 17.911, 17.557, 17.601, 17.407, 18.025, 17.743, 17.552, 17.124, 17.559, 18.026, 17.966, 17.722, 18.261, 19.201, 18.62, 18.385, 19.104, 18.379, 19.233, 19.319, 19.45, 19.765, 19.723, 19.847, 19.895, 20.446, 20.698, 20.194, 20.359, 20.167, 20.004, 20.583, 19.912, 19.554, 21.112, 19.249, 19.242, 19.217, 18.808, 18.503, 18.119, 17.956, 17.87, 17.992, 18.628, 18.074, 18.127, 18.301, 18.175, 18.318, 18.997, 18.993, 19.229, 18.917, 19.033, 18.579, 18.099, 17.761, 17.753, 17.178, 17.641, 17.831, 17.652, 18.05, 18.012, 17.808, 17.245, 17.31, 17.149, 17.288, 17.321, 17.591, 18.576, 18.111, 18.109, 17.593, 17.346, 17.084, 16.877, 17.003, 17.343, 17.623, 17.803, 18.43, 18.458, 19.852, 18.922], "z": [1.289, 0.389, 0.271, 0.456, 0.265, 1.283, 0.911, 1.521, 1.437, 1.525, 0.318, -1.199, 0.426, 0.112, -0.214, -0.139, -0.687, -0.685, 0.235, 0.606, 0.119, 0.015, -0.371, -1.591, -1.653, -1.009, -0.961, -0.58, -0.11, -0.153, 0.142, 0.72, 0.764, 0.326, 0.464, -0.171, 0.773, 0.501, 0.767, 0.601, 0.498, -0.798, 0.264, 0.142, 0.03, -0.726, -1.451, -1.438, -1.705, -1.066, -1.167, -0.025, 1.21, 0.823, 0.76, 1.022, 1.944, 0.961, 0.075, 0.309, -0.436, -1.322, -1.53, -1.296, -0.915, 0.01, 0.11, -0.812, -1.265, -1.015, -0.09, -0.009, -0.041, 0.613, 0.41, -0.2, -0.051, 0.006, 1.167, 0.012, 0.19, 0.885, 1.183, -0.041, -0.049, 0.595, -0.903, -0.633, -0.718, -1.558, -1.088, -1.672, -1.806, -2.096, -1.951, -2.099, -2.445, -2.053, -1.406, -1.678, -0.866, 0.01, 1.11, 0.971, 0.244, -0.74, -0.813, 0.752, 1.903, 1.76, 1.887, 0.797, 0.009, 0.841, 0.65, 1.194, 1.409, 0.584, -0.708, -0.278, 0.601, -0.224, 0.744, 0.493, -0.09, 0.544, 1.065, -1.16, 1.437, 0.672, 0.519, 1.004, 1.513, 1.683, 1.927, 1.589, 1.551, 0.414, 1.055, 0.99, 0.926, 0.239, 0.056, -1.247, -1.146, -1.553, -1.326, -1.295, -0.834, -0.234, 0.481, 0.35, 0.695, -0.717, -1.476, -0.877, -0.821, -0.494, 0.01, 0.012, 0.165, 0.238, 0.228, 0.065, -0.85, -2.009, -1.575, -1.254, -0.327, -0.455, -0.411, 0.231, 0.275, 0.821, 0.699, 1.318, 0.751, 0.328, -0.88, 1.616]}, {"ccy": "PEN", "obs": [3.693, 3.724, 3.743, 3.631, 3.838, 3.806, 3.739, 3.862, 3.89, 3.979, 3.954, 3.945, 3.925, 4.077, 4.112, 4.08, 4.104, 4.105, 4.091, 3.944, 3.977, 4.018, 4.01, 4.068, 4.032, 3.948, 3.936, 3.84, 3.882, 3.784, 3.8, 3.729, 3.793, 3.675, 3.724, 3.801, 3.787, 3.76, 3.678, 3.749, 3.724, 3.824, 3.9, 3.92, 3.92, 3.84, 3.85, 3.848, 3.9, 3.964, 3.977, 3.978, 3.904, 3.838, 3.834, 3.837, 3.82, 3.794, 3.835, 3.857, 3.839, 3.807, 3.786, 3.791, 3.751, 3.78, 3.759, 3.708, 3.691, 3.67, 3.663, 3.631, 3.623, 3.568, 3.604, 3.688, 3.718, 3.687, 3.717, 3.739, 3.813, 3.851, 3.871, 3.777, 3.735, 3.733, 3.775, 3.681, 3.731, 3.718, 3.809, 3.856, 3.789, 3.766, 3.677, 3.723, 3.685, 3.727, 3.761, 3.724, 3.735, 3.746, 3.793, 3.83, 3.781, 3.755, 3.744, 3.744, 3.742, 3.798, 3.784, 3.7, 3.752, 3.754, 3.767, 3.802, 3.753, 3.718, 3.726, 3.767, 3.774, 3.714, 3.718, 3.685, 3.682, 3.662, 3.637, 3.694, 3.728, 3.664, 3.648, 3.656, 3.623, 3.617, 3.553, 3.547, 3.565, 3.59, 3.525, 3.514, 3.526, 3.48, 3.477, 3.432, 3.392, 3.372, 3.365, 3.372, 3.366, 3.365, 3.366, 3.36, 3.354, 3.359, 3.348, 3.354, 3.417, 3.462, 3.453, 3.441, 3.507, 3.457, 3.428, 3.41, 3.388, 3.42, 3.405, 3.407, 3.4, 3.371, 3.345, 3.361, 3.378, 3.419, 3.447, 3.428, 3.464, 3.408, 3.482, 3.473], "fair": [3.923, 3.912, 3.909, 3.905, 3.849, 3.785, 3.766, 3.762, 3.782, 3.824, 3.858, 3.878, 3.881, 3.903, 3.961, 3.937, 3.941, 3.952, 3.95, 3.899, 3.944, 3.945, 3.98, 3.984, 3.981, 3.979, 3.93, 3.864, 3.898, 3.843, 3.831, 3.876, 3.844, 3.823, 3.815, 3.862, 3.845, 3.823, 3.782, 3.768, 3.772, 3.853, 3.901, 3.923, 3.909, 3.941, 3.938, 3.902, 3.914, 3.916, 3.902, 3.896, 3.836, 3.842, 3.808, 3.812, 3.771, 3.765, 3.756, 3.741, 3.759, 3.744, 3.765, 3.812, 3.776, 3.771, 3.764, 3.759, 3.787, 3.811, 3.775, 3.739, 3.744, 3.698, 3.717, 3.728, 3.734, 3.729, 3.757, 3.727, 3.754, 3.752, 3.719, 3.721, 3.697, 3.696, 3.768, 3.746, 3.735, 3.768, 3.764, 3.771, 3.736, 3.748, 3.719, 3.76, 3.718, 3.713, 3.692, 3.685, 3.661, 3.697, 3.761, 3.76, 3.739, 3.758, 3.782, 3.786, 3.767, 3.785, 3.75, 3.7, 3.715, 3.714, 3.714, 3.752, 3.783, 3.779, 3.799, 3.822, 3.798, 3.76, 3.755, 3.729, 3.725, 3.652, 3.671, 3.694, 3.605, 3.614, 3.629, 3.57, 3.572, 3.548, 3.535, 3.531, 3.531, 3.564, 3.528, 3.5, 3.497, 3.477, 3.471, 3.48, 3.491, 3.502, 3.464, 3.488, 3.448, 3.417, 3.385, 3.365, 3.32, 3.319, 3.344, 3.338, 3.406, 3.438, 3.472, 3.41, 3.423, 3.399, 3.402, 3.391, 3.396, 3.431, 3.423, 3.446, 3.412, 3.4, 3.369, 3.365, 3.361, 3.367, 3.401, 3.416, 3.431, 3.433, 3.483, 3.457], "z": [-3.068, -2.502, -2.212, -3.703, -0.143, 0.282, -0.364, 1.329, 1.424, 2.008, 1.249, 0.861, 0.57, 2.22, 1.91, 1.812, 2.061, 1.922, 1.783, 0.579, 0.419, 0.925, 0.377, 1.064, 0.643, -0.395, 0.069, -0.316, -0.212, -0.78, -0.416, -1.974, -0.679, -2.011, -1.223, -0.803, -0.776, -0.841, -1.405, -0.249, -0.655, -0.391, -0.015, -0.033, 0.145, -1.325, -1.147, -0.71, -0.178, 0.623, 0.976, 1.058, 0.899, -0.043, 0.355, 0.325, 0.655, 0.387, 1.064, 1.542, 1.068, 0.841, 0.271, -0.286, -0.337, 0.115, -0.07, -0.689, -1.301, -1.903, -1.526, -1.487, -1.659, -1.816, -1.578, -0.543, -0.224, -0.587, -0.547, 0.172, 0.791, 1.31, 2.043, 0.76, 0.518, 0.512, 0.098, -0.89, -0.056, -0.68, 0.613, 1.137, 0.713, 0.237, -0.581, -0.503, -0.451, 0.203, 0.937, 0.526, 1.017, 0.673, 0.431, 0.944, 0.567, -0.035, -0.503, -0.566, -0.327, 0.179, 0.454, 0.006, 0.51, 0.544, 0.709, 0.674, -0.405, -0.82, -0.991, -0.735, -0.316, -0.624, -0.505, -0.602, -0.596, 0.134, -0.466, -0.006, 1.704, 0.695, 0.267, 1.217, 0.727, 0.983, 0.257, 0.222, 0.49, 0.37, -0.04, 0.202, 0.423, 0.046, 0.085, -0.708, -1.47, -1.917, -1.478, -1.718, -1.223, -0.773, -0.284, -0.072, 0.53, 0.604, 0.064, 0.257, 0.164, 0.361, -0.279, 0.46, 1.232, 0.866, 0.383, 0.291, -0.12, -0.158, -0.268, -0.582, -0.186, -0.429, -0.37, -0.065, 0.257, 0.788, 0.679, 0.178, 0.483, -0.365, -0.02, 0.241]}, {"ccy": "COP", "obs": [3550.06, 3559.0, 3652.0, 3653.57, 3677.0, 3748.5, 3682.04, 3664.0, 3632.0, 3773.4, 3775.0, 3815.22, 3889.0, 3966.75, 3868.0, 3759.1, 3830.0, 3838.8, 3777.76, 3765.19, 3771.24, 3878.82, 3942.29, 3960.17, 4011.77, 4003.73, 4049.5, 3973.32, 3922.5, 3937.05, 3930.94, 3771.6, 3747.89, 3760.71, 3746.0, 3925.92, 4079.81, 4026.79, 3795.07, 3833.03, 4014.33, 4128.4, 4489.1, 4412.67, 4306.0, 4382.45, 4417.55, 4355.75, 4366.82, 4556.56, 4713.37, 4808.37, 4898.0, 4943.1, 4761.0, 4772.76, 4729.16, 4848.65, 4713.25, 4609.32, 4787.25, 4896.5, 4748.5, 4832.74, 4608.62, 4504.28, 4511.57, 4612.78, 4512.59, 4438.87, 4207.11, 4161.38, 4164.47, 4097.69, 3967.59, 4027.63, 4092.81, 4094.58, 4019.777, 3931.511, 4213.083, 4249.084, 4201.629, 4008.899, 4027.356, 4042.869, 4000.704, 3902.367, 3931.263, 3940.691, 3920.955, 3952.271, 3915.007, 3941.057, 3891.307, 3854.544, 3768.71, 3939.0, 3918.33, 3887.95, 3865.46, 3934.32, 4127.3, 4162.3, 3967.5, 3993.7, 4082.69, 4029.12, 4024.0, 4168.64, 4234.557, 4187.093, 4201.773, 4315.73, 4413.0, 4428.218, 4389.408, 4373.948, 4380.702, 4403.49, 4294.24, 4178.718, 4173.25, 4092.46, 4149.288, 4107.662, 4101.512, 4280.382, 4301.88, 4184.91, 4223.9, 4173.83, 4106.81, 4131.06, 4040.99, 4048.49, 4012.54, 4185.67, 4017.58, 4010.0, 3987.0, 3867.387, 3914.852, 3889.458, 3892.512, 3854.65, 3742.718, 3817.417, 3844.05, 3866.997, 3720.563, 3711.94, 3602.968, 3638.493, 3657.462, 3749.762, 3691.777, 3703.085, 3653.835, 3603.96, 3630.8, 3733.4, 3778.0, 3555.35, 3474.42, 3427.19, 3349.25, 3253.46, 3195.0, 3136.0, 3038.0, 3157.85, 3104.853, 3304.175, 3230.415, 3175.068, 3190.99, 3281.553, 3625.585, 3506.357], "fair": [3910.011, 3948.919, 3928.779, 3853.139, 3744.442, 3701.257, 3706.402, 3699.264, 3717.461, 3818.336, 3870.783, 3966.676, 3774.343, 3889.562, 3957.157, 3782.615, 3785.418, 3813.585, 3887.732, 3624.503, 3717.561, 3720.662, 3790.628, 3901.326, 3978.811, 3836.403, 3834.271, 3847.692, 3827.011, 3722.41, 3817.83, 3830.156, 3621.022, 3624.498, 3628.789, 3829.811, 3907.566, 4156.237, 3960.311, 4087.064, 4276.717, 4612.421, 4686.278, 4568.858, 4446.275, 4442.579, 4575.709, 4559.008, 4818.907, 4675.043, 4779.729, 4632.585, 4587.348, 4637.444, 4613.277, 4739.337, 4647.67, 4628.938, 4546.185, 4346.338, 4313.086, 4392.515, 4431.887, 4578.784, 4401.423, 4447.399, 4431.218, 4545.072, 4461.569, 4380.144, 4333.558, 4252.991, 4241.065, 4031.276, 4062.72, 4059.628, 4198.251, 4138.011, 4184.951, 4199.607, 4246.264, 4197.043, 4275.523, 4256.998, 4091.119, 4132.347, 4233.645, 4040.737, 4110.513, 4138.692, 4039.959, 4033.105, 4010.612, 4059.327, 3936.352, 3986.66, 3870.853, 4005.332, 3951.411, 3936.084, 3876.011, 3984.663, 4020.636, 4009.704, 3901.974, 3978.957, 4192.53, 4076.335, 4032.486, 4201.431, 4000.635, 4108.573, 4003.607, 4108.477, 4090.598, 4239.957, 4304.183, 4281.237, 4201.998, 4282.837, 4212.362, 4204.645, 4261.661, 4184.18, 4437.793, 4398.236, 4357.618, 4589.273, 4336.364, 4269.99, 4146.921, 3962.46, 3957.841, 3804.684, 3841.72, 3808.392, 3817.55, 3931.246, 3878.506, 3947.134, 3960.411, 3856.113, 3871.644, 3939.957, 3939.324, 3889.48, 3863.357, 3933.91, 3809.482, 3833.23, 3800.272, 3752.022, 3698.464, 3667.996, 3711.064, 3717.154, 3634.302, 3701.617, 3688.646, 3489.412, 3454.355, 3339.767, 3337.069, 3335.792, 3412.599, 3653.129, 3576.555, 3465.548, 3437.976, 3330.702, 3315.253, 3245.931, 3206.727, 3195.717, 3215.651, 3243.639, 3366.614, 3437.571, 3728.017, 3692.266], "z": [-2.298, -2.474, -1.739, -1.266, -0.433, 0.302, -0.157, -0.228, -0.554, -0.282, -0.596, -0.927, 0.712, 0.468, -0.542, -0.148, 0.279, 0.157, -0.683, 0.906, 0.341, 0.991, 0.934, 0.356, 0.196, 1.016, 1.3, 0.765, 0.587, 1.334, 0.695, -0.367, 0.82, 0.878, 0.757, 0.59, 1.027, -0.753, -1.014, -1.527, -1.507, -2.639, -1.023, -0.828, -0.763, -0.324, -0.837, -1.085, -2.345, -0.611, -0.333, 0.886, 1.559, 1.519, 0.75, 0.167, 0.414, 1.104, 0.859, 1.398, 2.482, 2.585, 1.642, 1.285, 1.095, 0.302, 0.428, 0.352, 0.271, 0.317, -0.705, -0.518, -0.434, 0.389, -0.564, -0.188, -0.605, -0.251, -0.958, -1.57, -0.187, 0.293, -0.415, -1.429, -0.374, -0.521, -1.347, -0.829, -1.061, -1.167, -0.712, -0.482, -0.574, -0.704, -0.274, -0.802, -0.636, -0.397, -0.2, -0.293, -0.065, -0.303, 0.623, 0.889, 0.396, 0.088, -0.632, -0.277, -0.05, -0.186, 1.352, 0.451, 1.15, 1.171, 1.806, 1.034, 0.467, 0.51, 0.991, 0.661, 0.458, -0.147, -0.499, -0.528, -1.6, -1.627, -1.442, -1.658, -0.19, -0.479, 0.438, 1.237, 0.879, 1.959, 1.204, 1.455, 1.186, 1.493, 0.838, 0.376, 0.159, 0.069, 0.264, -0.307, -0.285, -0.214, -0.755, -0.715, 0.215, 0.209, -0.504, -0.256, -0.623, -0.192, -0.346, 0.208, 0.373, 0.009, -0.226, 0.769, 1.186, 2.652, 2.954, 1.517, 0.427, -1.519, -1.563, -1.503, -1.744, -1.434, -2.079, -0.655, -0.768, 0.794, 0.109, -0.509, -1.275, -1.105, -0.663, -1.23]}], "rates": [{"ccy": "CLP", "obs": [6.393, 6.505, 6.542, 6.462, 6.285, 6.347, 6.075, 5.915, 6.021, 6.17, 6.095, 6.5, 6.85, 6.443, 6.348, 6.258, 6.207, 5.652, 5.151, 5.09, 5.385, 5.19, 5.067, 5.48, 5.895, 5.517, 5.448, 5.16, 5.331, 5.445, 5.45, 5.5, 5.65, 5.681, 5.575, 5.252, 5.259, 5.3, 5.245, 5.261, 5.219, 4.912, 5.206, 4.96, 5.03, 4.981, 4.982, 4.84, 4.662, 4.336, 4.698, 4.447, 4.405, 4.288, 4.249, 4.387, 4.501, 4.553, 4.686, 4.508, 4.538, 4.446, 4.621, 4.63, 4.619, 4.44, 4.43, 4.41, 4.529, 4.387, 4.256, 4.25, 4.171, 4.565, 4.27, 4.12, 4.307, 3.841, 3.989, 4.045, 4.27, 4.35, 4.47, 4.464, 4.695, 4.527, 4.54, 4.462, 4.449, 4.569, 4.584, 4.489, 4.49, 4.597, 4.446, 4.238, 4.481, 4.376, 4.018, 4.13, 3.426, 3.046, 2.68, 2.797, 3.389, 3.6, 3.47, 3.47, 3.832, 2.76, 2.178, 2.461, 2.302, 2.58, 2.619, 2.621, 2.663, 2.592, 2.893, 3.353, 3.477, 4.126, 4.245, 4.866, 5.153, 6.092, 5.665, 5.7, 5.857, 6.164, 6.651, 6.384, 6.411, 6.525, 6.476, 6.884, 5.709, 5.34, 5.354, 5.785, 5.34, 5.43, 5.42, 5.29, 5.59, 5.85, 6.65, 5.77, 5.3, 5.45, 5.68, 6.1, 5.95, 6.14, 6.08, 5.71, 5.3, 5.81, 5.62, 6.03, 6.0, 5.76, 5.73, 5.82, 5.67, 5.63, 5.62, 5.57, 5.35, 5.41, 5.34, 5.3, 5.51, 5.53, 5.46, 5.68, 5.7, 6.25, 5.99, 6.06], "fair": [6.297, 6.299, 6.316, 6.297, 6.116, 5.928, 5.824, 5.395, 5.437, 5.534, 6.189, 6.148, 6.349, 6.378, 6.409, 6.198, 6.096, 5.909, 5.589, 5.686, 5.245, 5.13, 5.162, 5.281, 5.355, 5.021, 4.855, 4.647, 4.717, 4.762, 4.764, 4.658, 4.771, 4.918, 4.982, 4.762, 5.139, 5.659, 5.664, 6.011, 5.783, 5.767, 5.877, 5.827, 5.626, 5.614, 5.443, 5.311, 5.283, 5.123, 5.283, 5.15, 4.935, 4.792, 4.689, 4.406, 4.346, 4.529, 4.885, 4.595, 4.874, 4.831, 5.0, 5.033, 4.932, 4.603, 4.384, 4.266, 4.182, 3.729, 3.726, 3.979, 3.879, 4.174, 4.192, 4.106, 4.234, 4.116, 4.038, 3.927, 4.187, 4.115, 4.174, 4.125, 4.175, 4.554, 5.161, 5.185, 5.099, 4.96, 4.788, 4.735, 4.761, 5.067, 5.033, 4.951, 4.657, 4.544, 4.324, 4.229, 3.926, 3.871, 3.41, 3.5, 3.636, 3.798, 3.738, 3.5, 4.537, 3.729, 3.25, 3.227, 2.982, 3.259, 3.271, 3.379, 3.52, 3.638, 3.927, 3.916, 4.026, 3.909, 3.728, 3.61, 3.804, 4.007, 4.041, 4.069, 4.425, 4.764, 5.163, 5.22, 5.492, 4.835, 5.352, 5.839, 5.552, 5.219, 5.318, 5.592, 5.395, 5.231, 5.341, 5.452, 5.795, 5.756, 6.3, 5.836, 5.484, 5.67, 5.688, 5.872, 5.709, 5.551, 5.689, 5.37, 5.406, 5.71, 5.418, 5.782, 5.741, 5.625, 5.84, 5.976, 5.914, 5.729, 5.518, 5.596, 5.596, 5.552, 5.791, 5.751, 5.911, 6.007, 5.998, 6.051, 6.195, 6.622, 6.398, 6.378], "z": [0.16, 0.341, 0.374, 0.272, 0.279, 0.694, 0.415, 0.861, 0.967, 1.052, -0.155, 0.583, 0.829, 0.107, -0.102, 0.099, 0.184, -0.426, -0.725, -0.986, 0.231, 0.098, -0.158, 0.329, 0.893, 0.82, 0.981, 0.849, 1.017, 1.13, 1.134, 1.393, 1.455, 1.263, 0.981, 0.811, 0.197, -0.594, -0.693, -1.241, -0.932, -1.414, -1.111, -1.433, -0.986, -1.047, -0.763, -0.778, -1.028, -1.301, -0.967, -1.163, -0.876, -0.834, -0.729, -0.03, 0.256, 0.04, -0.329, -0.144, -0.557, -0.638, -0.626, -0.667, -0.518, -0.27, 0.076, 0.239, 0.573, 1.089, 0.876, 0.449, 0.482, 0.647, 0.129, 0.023, 0.121, -0.454, -0.082, 0.196, 0.137, 0.39, 0.49, 0.562, 0.86, -0.044, -1.028, -1.196, -1.074, -0.647, -0.337, -0.406, -0.448, -0.778, -0.971, -1.179, -0.291, -0.277, -0.506, -0.164, -0.828, -1.364, -1.207, -1.164, -0.408, -0.328, -0.444, -0.05, -1.167, -1.602, -1.773, -1.268, -1.125, -1.123, -1.078, -1.254, -1.417, -1.73, -1.71, -0.932, -0.908, 0.359, 0.856, 2.078, 2.231, 3.448, 2.685, 2.697, 2.368, 2.317, 2.461, 1.925, 1.52, 2.795, 1.858, 1.727, 0.259, 0.199, 0.059, 0.32, -0.091, 0.329, 0.13, -0.269, -0.339, 0.156, 0.579, -0.109, -0.304, -0.364, -0.014, 0.377, 0.398, 0.975, 0.647, 0.562, -0.175, 0.165, 0.334, 0.409, 0.428, 0.224, -0.182, -0.258, -0.404, -0.164, 0.169, -0.043, -0.407, -0.236, -0.745, -0.746, -0.663, -0.788, -0.89, -0.614, -0.818, -0.616, -0.675, -0.525]}], "years": [2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2022, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2023, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2024, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026]}}, "coverage": [{"src": "yfinance", "state": "live"}, {"src": "ECB · euro", "state": "live"}, {"src": "JGB · Japón", "state": "live"}, {"src": "BCRP · Perú", "state": "live"}, {"src": "FRED · US UST", "state": "live"}, {"src": "BCCh · Chile", "state": "live"}, {"src": "Modelo Fair Value", "state": "live"}]};
+
+const fmtPrice = v => {
+  if (v == null) return null;
+  const a = Math.abs(v);
+  if (a >= 1000) return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+  if (a >= 100)  return v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  if (a >= 10)   return v.toFixed(2);
+  return v.toFixed(4);
+};
+const fmtPct = v => v == null ? '<span class="nd">n/d</span>' : (v>=0?"+":"") + v.toFixed(2) + "%";
+const cls = v => v == null ? "flat" : v > 0 ? "up" : v < 0 ? "down" : "flat";
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// 12-month sparkline (SVG line + soft area fill + endpoint dot), colored by window trend.
+function sparkline(series) {
+  if (!Array.isArray(series) || series.length < 2) return '<span class="nd">—</span>';
+  const w = 80, h = 24, p = 3;
+  const min = Math.min(...series), max = Math.max(...series), rng = (max - min) || 1;
+  const step = (w - 2*p) / (series.length - 1);
+  const pts = series.map((v, i) => [p + i*step, h - p - ((v - min)/rng)*(h - 2*p)]);
+  const line = pts.map((pt, i) => (i ? "L" : "M") + pt[0].toFixed(1) + " " + pt[1].toFixed(1)).join(" ");
+  const area = `M ${pts[0][0].toFixed(1)} ${h-p} ` + pts.map(pt => "L " + pt[0].toFixed(1) + " " + pt[1].toFixed(1)).join(" ")
+             + ` L ${pts[pts.length-1][0].toFixed(1)} ${h-p} Z`;
+  const [ex, ey] = pts[pts.length-1];
+  const dir = series[series.length-1] >= series[0] ? "up" : "down";
+  return `<svg class="spark ${dir}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`
+    + `<path d="${area}" fill="currentColor" opacity="0.13"/>`
+    + `<path d="${line}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`
+    + `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="1.9" fill="currentColor"/></svg>`;
+}
+
+function levelTable(id, rows, col1, unit, spark) {
+  const t = document.getElementById(id);
+  if (!t) return;
+  t.innerHTML = `<thead><tr><th>${col1}</th><th>${unit}</th><th>Δ1D%</th><th>MTD%</th><th>ΔYTD%</th>`
+    + (spark ? `<th class="sparkhead">12 m</th>` : ``) + `</tr></thead>`;
+  const tb = document.createElement("tbody");
+  for (const row of rows) {
+    const [name, last, d1, mtd, ytd, series] = row;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(name)}</td>`
+      + `<td class="num">${last==null?'<span class="nd">n/d</span>':fmtPrice(last)}</td>`
+      + `<td class="${cls(d1)}">${fmtPct(d1)}</td>`
+      + `<td class="${cls(mtd)}">${fmtPct(mtd)}</td>`
+      + `<td class="${cls(ytd)}">${fmtPct(ytd)}</td>`
+      + (spark ? `<td class="sparkcell">${sparkline(series)}</td>` : ``);
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+}
+
+// Header
+document.getElementById("subhead").innerHTML = PAYLOAD.meta.subhead;
+const pills = document.getElementById("pills");
+pills.innerHTML = PAYLOAD.status.map(s => `<span class="pill ${s.state}"><span class="dot"></span>${esc(s.label)}</span>`).join("");
+document.getElementById("nextopen").textContent = PAYLOAD.meta.next_open;
+
+// Snapshot
+const bias = document.getElementById("bias");
+bias.className = "bias " + PAYLOAD.snapshot.bias.dir;
+bias.textContent = "Sesgo del día · " + PAYLOAD.snapshot.bias.text;
+document.getElementById("autotag").textContent = PAYLOAD.snapshot.auto_tag;
+document.getElementById("bullets").innerHTML = PAYLOAD.snapshot.bullets
+  .map(b => `<li><span></span><span><b>${esc(b.lead)}</b> ${esc(b.body)}</span></li>`).join("");
+
+// Economic calendar (today + tomorrow)
+(function(){
+  const c = PAYLOAD.calendar || {};
+  const evHtml = ev => `<div class="cal-ev">`
+    + `<span class="cal-time">${esc(ev.time||"")}</span>`
+    + `<span class="imp imp-${esc(ev.imp||"low")}"></span>`
+    + `<span class="cal-reg">${esc(ev.reg||"")}</span>`
+    + `<span class="cal-name">${esc(ev.name||"")}</span>`
+    + `<span class="cal-meta">${esc(ev.meta||"")}</span></div>`;
+  const card = (label, evs) => {
+    const body = (Array.isArray(evs) && evs.length)
+      ? evs.map(evHtml).join("")
+      : `<div class="cal-empty">Sin eventos de primer nivel.</div>`;
+    return `<div class="cal-card"><h3>${esc(label||"")}</h3><div class="cal-list">${body}</div></div>`;
+  };
+  document.getElementById("calendar").innerHTML = card(c.today_label, c.today) + card(c.tomorrow_label, c.tomorrow);
+})();
+
+// KPIs
+document.getElementById("kpis").innerHTML = PAYLOAD.kpis.map(k =>
+  `<div class="kpi"><div class="k-name">${esc(k.name)}</div><div class="k-val">${esc(k.val)}</div>`
+  + `<div class="k-chg ${k.dir}">${esc(k.chg)}</div></div>`).join("");
+
+// Futuros US (pre-market)
+(function(){
+  const f = PAYLOAD.futures || [];
+  const wrap = document.getElementById("fut-wrap");
+  if (!f.length) { if (wrap) wrap.style.display = "none"; return; }
+  document.getElementById("futures").innerHTML = f.map(r => {
+    const [name, last, d1] = r;
+    return `<div class="kpi"><div class="k-name">${esc(name)}</div>`
+      + `<div class="k-val">${last == null ? '<span class="nd">n/d</span>' : fmtPrice(last)}</div>`
+      + `<div class="k-chg ${cls(d1)}">${fmtPct(d1)}</div></div>`;
+  }).join("");
+})();
+
+// Fed watch chip
+(function(){
+  const fed = PAYLOAD.fed;
+  const chip = document.getElementById("fedchip");
+  if (fed && fed.text) { chip.textContent = "Fed · " + fed.text; chip.style.display = ""; }
+})();
+
+// Earnings de hoy
+(function(){
+  const e = PAYLOAD.earnings || [];
+  const wrap = document.getElementById("earnings-wrap");
+  if (!e.length) { if (wrap) wrap.style.display = "none"; return; }
+  const w = { pre: "Pre-open", post: "Post-cierre", "": "—" };
+  document.getElementById("earnings").innerHTML = e.map(x =>
+    `<div class="earn-item"><span class="earn-when ${x.when||''}">${esc(w[x.when]||x.when||"—")}</span>`
+    + `<b>${esc(x.name)}</b>${x.note ? ` <span class="earn-note">${esc(x.note)}</span>` : ""}</div>`).join("");
+})();
+
+// Level tables
+levelTable("t-g5", PAYLOAD.levels.g5, "Par", "Precio");
+levelTable("t-idx", PAYLOAD.levels.idx, "Índice", "Nivel", true);
+levelTable("t-asia", PAYLOAD.levels.asia, "Par", "Precio");
+levelTable("t-latam", PAYLOAD.levels.latam, "Par", "Precio", true);
+levelTable("t-commod", PAYLOAD.levels.commod, "Commodity", "Precio");
+
+// Rates
+(function(){
+  const t = document.getElementById("t-rates");
+  t.innerHTML = `<thead><tr><th>Instrumento</th><th>2Y</th><th>5Y</th><th>10Y</th>`
+    + `<th class="sparkhead">10 A · 12 m</th></tr></thead>`;
+  const tb = document.createElement("tbody");
+  const cell = c => {
+    if (c === "pending" || c == null) return `<td><span class="pending">por cablear</span></td>`;
+    const [lvl, bp] = c;
+    const bpTxt = bp==null ? "" : ` <span class="${cls(bp)}">(${bp>=0?"+":""}${bp.toFixed(1)}bp)</span>`;
+    return `<td class="num">${lvl.toFixed(2)}%${bpTxt}</td>`;
+  };
+  for (const r of PAYLOAD.rates) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(r[0])}</td>` + cell(r[1]) + cell(r[2]) + cell(r[3])
+      + `<td class="sparkcell">${sparkline(r[4])}</td>`;
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+})();
+
+// LatAm EOD
+document.getElementById("eod").innerHTML = PAYLOAD.eod.map(c => {
+  const rows = c.rows.map(r => `<div class="row">${esc(r[0])} <b class="${r[2]||''}">${esc(r[1])}</b></div>`).join("");
+  const note = c.note ? `<div class="note">${esc(c.note)}</div>` : "";
+  return `<div class="c"><h4>${c.flag} ${esc(c.country)} <span class="tk">${esc(c.tk)}</span></h4>${rows}${note}</div>`;
+}).join("");
+
+// Coverage
+document.getElementById("coverage").innerHTML = PAYLOAD.coverage
+  .map(t => `<span class="tag ${t.state}">${esc(t.src)}</span>`).join("");
+
+// Riesgo País · EMBI
+(function(){
+  const embi = PAYLOAD.fairvalue && PAYLOAD.fairvalue.embi;
+  const card = document.getElementById("embi-card");
+  if (!Array.isArray(embi) || !embi.length) { if (card) card.style.display = "none"; return; }
+  const t = document.getElementById("t-embi");
+  t.innerHTML = `<thead><tr><th>País</th><th>EMBI (bp)</th><th>Δ1D (bp)</th><th class="sparkhead">12 m</th></tr></thead>`;
+  const tb = document.createElement("tbody");
+  for (const e of embi) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(e.ccy)}</td>`
+      + `<td class="num">${e.bp == null ? '<span class="nd">n/d</span>' : Math.round(e.bp)}</td>`
+      + `<td class="${cls(e.chg_bp)}">${e.chg_bp == null ? "—" : (e.chg_bp >= 0 ? "+" : "") + Math.round(e.chg_bp)}</td>`
+      + `<td class="sparkcell">${sparkline(e.series)}</td>`;
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+})();
+
+// Fair Value · Desvíos
+(function(){
+  const fv = PAYLOAD.fairvalue;
+  const sec = document.getElementById("fv-section");
+  if (!fv || !Array.isArray(fv.fx)) { if (sec) sec.style.display = "none"; return; }
+  const zx = z => Math.abs(z) >= 2 ? "z-ext" : "";
+  function fvTable(id, rows, isRate) {
+    const t = document.getElementById(id);
+    if (!t) return;
+    const devHead = isRate ? "Desvío bp" : "Desvío %";
+    t.innerHTML = `<thead><tr><th>País</th><th>Actual</th><th>Fair</th><th>${devHead}</th><th>Z</th>`
+      + `<th class="sparkhead">Z · 12m</th></tr></thead>`;
+    const tb = document.createElement("tbody");
+    for (const r of rows) {
+      const dev = isRate ? r.dev_bp : r.dev_pct;
+      const devTxt = isRate ? ((dev>=0?"+":"")+dev.toFixed(0)+"bp") : ((dev>=0?"+":"")+dev.toFixed(1)+"%");
+      const actTxt = isRate ? r.actual.toFixed(2)+"%" : fmtPrice(r.actual);
+      const fairTxt = isRate ? r.fair.toFixed(2)+"%" : fmtPrice(r.fair);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${esc(r.ccy)}</td>`
+        + `<td class="num">${actTxt}</td>`
+        + `<td class="num">${fairTxt}</td>`
+        + `<td class="${cls(dev)}">${devTxt}</td>`
+        + `<td class="${cls(r.z)} ${zx(r.z)}">${(r.z>=0?"+":"")+r.z.toFixed(2)}</td>`
+        + `<td class="sparkcell">${sparkline(r.z_series)}</td>`;
+      tb.appendChild(tr);
+    }
+    t.appendChild(tb);
+  }
+  fvTable("t-fv-fx", fv.fx, false);
+  fvTable("t-fv-rates", fv.rates, true);
+  const missing = Array.isArray(fv.rates_missing) ? fv.rates_missing : [];
+  const missingNote = missing.length
+    ? ` · <span style="color:var(--down)">Fair value de tasas de ${esc(missing.join(", "))} no disponible: fuente diaria-local caída (BCCh F019), reconexión pendiente (fase 2).</span>`
+    : "";
+  document.getElementById("fv-note").innerHTML =
+    `<span>Modelo OLS con constante · fair value fundamental · desvío en z-score del residuo `
+    + `(|z|≥2 en negrita = extremo) · datos al ${esc(fv.asof||"")}${missingNote}</span>`;
+})();
+
+// Fair Value Models · gráficos precio real vs modelo
+(function(){
+  const fv = PAYLOAD.fairvalue;
+  const sec = document.getElementById("fvm-section");
+  if (!fv || !fv.charts || !Array.isArray(fv.charts.fx)) { if (sec) sec.style.display = "none"; return; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function lineChart(obs, fair, z, title, kind, years) {
+    // pr reserva espacio a la derecha para las etiquetas del último dato
+    const W = 300, H = 150, pl = 4, pr = 48, pt = 10, pb = 8;
+    const fmtV = kind === "rate" ? (v => v.toFixed(2) + "%") : (v => fmtPrice(v));
+    const all = obs.concat(fair).filter(v => v != null && isFinite(v));
+    const min = Math.min(...all), max = Math.max(...all), rng = (max - min) || 1;
+    const n = obs.length;
+    const sx = i => pl + i * (W - pl - pr) / (n - 1);
+    const sy = v => H - pb - ((v - min) / rng) * (H - pt - pb);
+    const d = arr => arr.map((v, i) => (i ? "L" : "M") + sx(i).toFixed(1) + " " + sy(v).toFixed(1)).join(" ");
+    const lo = obs[n - 1], lf = fair[n - 1];
+    const xL = sx(n - 1), yO = sy(lo), yF = sy(lf);
+    let yOl = yO, yFl = yF;
+    if (Math.abs(yO - yF) < 10) { if (yO <= yF) { yOl = yO - 1; yFl = yF + 9; } else { yOl = yO + 9; yFl = yF - 1; } }
+    yOl = clamp(yOl, pt, H - 3); yFl = clamp(yFl, pt, H - 3);
+    const lx = xL + 5;  // etiquetas a la derecha del último punto
+    const main = `<svg viewBox="0 0 ${W} ${H}" class="linechart">`
+      + `<path d="${d(fair)}" class="ln-fair"/><path d="${d(obs)}" class="ln-obs"/>`
+      + `<circle cx="${xL.toFixed(1)}" cy="${yF.toFixed(1)}" r="1.9" class="dot-fair"/>`
+      + `<circle cx="${xL.toFixed(1)}" cy="${yO.toFixed(1)}" r="1.9" class="dot-obs"/>`
+      + `<text x="${lx.toFixed(1)}" y="${yFl.toFixed(1)}" class="lbl-fair" text-anchor="start" dominant-baseline="middle">${esc(fmtV(lf))}</text>`
+      + `<text x="${lx.toFixed(1)}" y="${yOl.toFixed(1)}" class="lbl-obs" text-anchor="start" dominant-baseline="middle">${esc(fmtV(lo))}</text>`
+      + `</svg>`;
+    let zpanel = "";
+    if (Array.isArray(z) && z.length > 1) {
+      const zW = 300, zH = 74, zpl = 4, zpr = 48, lineRight = zW - 4;
+      const zTop = 8, zBot = 50, zMid = 29, zHalf = 21;   // banda del z; 50..74 para el eje de años
+      const zmax = Math.max(3, ...z.map(v => Math.abs(v)).filter(v => isFinite(v)));
+      const zn = z.length;
+      const zx = i => zpl + i * (zW - zpl - zpr) / (zn - 1);
+      const zy = v => zMid - (v / zmax) * zHalf;
+      const zl = z.map((v, i) => (i ? "L" : "M") + zx(i).toFixed(1) + " " + zy(v).toFixed(1)).join(" ");
+      const za = `M ${zx(0).toFixed(1)} ${zy(0).toFixed(1)} `
+        + z.map((v, i) => "L " + zx(i).toFixed(1) + " " + zy(v).toFixed(1)).join(" ")
+        + ` L ${zx(zn - 1).toFixed(1)} ${zy(0).toFixed(1)} Z`;
+      const band = t => `<line x1="${zpl}" y1="${zy(t).toFixed(1)}" x2="${lineRight}" y2="${zy(t).toFixed(1)}" class="z-band"/>`;
+      let iMax = 0, iMin = 0;
+      for (let i = 1; i < zn; i++) { if (z[i] > z[iMax]) iMax = i; if (z[i] < z[iMin]) iMin = i; }
+      const plotR = zW - zpr;
+      const anchorFor = x => x > plotR * 0.82 ? "end" : (x < plotR * 0.18 ? "start" : "middle");
+      const marker = (i, below) => {
+        const x = zx(i), y = zy(z[i]);
+        const ly = clamp(below ? y + 11 : y - 5, zTop, zBot);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" class="dot-zext"/>`
+          + `<text x="${x.toFixed(1)}" y="${ly.toFixed(1)}" class="lbl-zext" text-anchor="${anchorFor(x)}">${z[i].toFixed(2)}</text>`;
+      };
+      const xz = zx(zn - 1), yz = zy(z[zn - 1]);
+      const lastZ = `<circle cx="${xz.toFixed(1)}" cy="${yz.toFixed(1)}" r="1.8" class="dot-z"/>`
+        + `<text x="${(xz + 5).toFixed(1)}" y="${clamp(yz, zTop, zBot).toFixed(1)}" class="lbl-z" text-anchor="start" dominant-baseline="middle">${z[zn - 1].toFixed(2)}</text>`;
+      // eje X: años (compartido con el gráfico de arriba, misma escala)
+      let axis = "";
+      if (Array.isArray(years) && years.length === zn) {
+        const bounds = [];
+        for (let i = 0; i < years.length; i++) { if (i === 0 || years[i] !== years[i - 1]) bounds.push(i); }
+        const step = Math.max(1, Math.ceil(bounds.length / 7));
+        const show = new Set(); for (let k = 0; k < bounds.length; k += step) show.add(k); show.add(bounds.length - 1);
+        [...show].sort((a, b) => a - b).forEach(k => {
+          const i = bounds[k], x = zx(i);
+          const anc = x < zpl + 8 ? "start" : (x > plotR - 8 ? "end" : "middle");
+          axis += `<line x1="${x.toFixed(1)}" y1="${zBot}" x2="${x.toFixed(1)}" y2="${(zBot + 4).toFixed(1)}" class="axis-tick"/>`
+            + `<text x="${x.toFixed(1)}" y="${(zBot + 13).toFixed(1)}" class="axis-lbl" text-anchor="${anc}">${years[i]}</text>`;
+        });
+      }
+      zpanel = `<div class="chart-zlabel">z-score residuo (±2 · máx/mín marcados)</div>`
+        + `<svg viewBox="0 0 ${zW} ${zH}" class="zpanel">`
+        + band(2) + band(-2)
+        + `<line x1="${zpl}" y1="${zy(0).toFixed(1)}" x2="${lineRight}" y2="${zy(0).toFixed(1)}" class="z-zero"/>`
+        + `<path d="${za}" class="z-fill"/><path d="${zl}" class="z-line"/>`
+        + marker(iMax, false) + marker(iMin, true) + lastZ + axis
+        + `</svg>`;
+    }
+    return `<div class="chart-card"><div class="chart-title">${esc(title)}</div>${main}${zpanel}</div>`;
+  }
+  const chartYears = fv.charts.years;
+  document.getElementById("fvm-fx").innerHTML = fv.charts.fx
+    .map(c => lineChart(c.obs, c.fair, c.z, c.ccy + "/USD", "fx", chartYears)).join("");
+  document.getElementById("fvm-rates").innerHTML = fv.charts.rates
+    .map(c => lineChart(c.obs, c.fair, c.z, c.ccy + " · 10Y", "rate", chartYears)).join("");
+  const rng = fv.range || {};
+  document.getElementById("fvm-range").textContent = (rng.start && rng.end) ? `${rng.start}–${rng.end}` : "";
+})();
+</script>
